@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visite 3D : la mosquée du Prophète ﷺ à travers les époques · Islamedia.fr</title>
+<meta name="description" content="Survolez librement la mosquée du Prophète ﷺ à Médine et faites défiler les époques : 622, 628, 650, 707, 1279, 1861 et aujourd’hui. Visite interactive en 3D, sans rien installer.">
+<meta name="theme-color" content="#17241E">
+<link rel="canonical" href="https://islamedia.fr/visite/medine/">
+<link rel="alternate" hreflang="fr" href="https://islamedia.fr/visite/medine/">
+<link rel="alternate" hreflang="tr" href="https://islamedia.fr/tr/sanal-tur/medine/">
+<link rel="alternate" hreflang="x-default" href="https://islamedia.fr/visite/medine/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Islamedia.fr">
+<meta property="og:url" content="https://islamedia.fr/visite/medine/">
+<meta property="og:title" content="Visite 3D : la mosquée du Prophète ﷺ à travers les époques · Islamedia.fr">
+<meta property="og:description" content="Survolez librement la mosquée du Prophète ﷺ à Médine et faites défiler les époques : 622, 628, 650, 707, 1279, 1861 et aujourd’hui. Visite interactive en 3D, sans rien installer.">
+<meta property="og:image" content="https://islamedia.fr/images/apercu-visite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="preload" href="../../polices/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../visite.css">
+<script>
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add("js");
+    try { t = localStorage.getItem("islamedia-theme"); } catch (e) {}
+    if (t !== "clair" && t !== "sombre") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "sombre" : "clair";
+    d.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body class="page-visite">
+<a class="saut" href="#visite">Aller à la visite</a>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="../../" aria-label="Islamedia.fr, accueil"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="../../coran/">Le Coran</a>
+      <a href="../../horaires/">Horaires</a>
+      <a href="../" aria-current="page">Visite 3D</a>
+      <a href="../../#verset">Verset du jour</a>
+      <a href="../../#series">Nos séries</a>
+      <a href="../../#methode">Notre méthode</a>
+      <a href="../../#bientot">Bientôt</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+    <div class="entete__actions">
+      <a class="icone-btn lien-langue" href="../../tr/sanal-tur/medine/" hreflang="tr" lang="tr" title="Türkçe" data-lien-langue><span aria-hidden="true">TR</span><span class="sr-only">Türkçe</span></a>
+      <button class="icone-btn" type="button" data-theme-bascule aria-label="Passer en mode sombre" aria-pressed="false">
+        <svg class="ico-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/></svg>
+        <svg class="ico-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+      <button class="icone-btn burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="visite">
+  <canvas id="gl" aria-label="Vue 3D de la mosquée du Prophète. Glisser pour regarder autour de soi."></canvas>
+  <div class="voile voile--haut"></div><div class="voile voile--bas"></div>
+
+  <div class="epoque">
+    <p id="an" aria-live="polite">622</p>
+    <p id="titre">Bâtie par le Prophète <bdi>ﷺ</bdi></p>
+    <p id="aire"></p>
+    <button type="button" id="plus" aria-expanded="false">En savoir plus</button>
+    <div class="fiche"><p id="texte"></p><p class="s" id="src"></p><p class="s">Évocation 3D : les dimensions suivent les sources ; maisons, palmeraies et décors sont imaginés.</p><p class="s"><a href="../kaaba/">Visiter aussi la Kaaba, à La Mecque</a></p></div>
+  </div>
+  <div class="outils"><button type="button" id="bemp" aria-pressed="false">Murs de 622</button><button type="button" id="aide" aria-label="Aide sur les commandes">?</button></div>
+  <div id="emp" hidden>La mosquée de 622</div>
+
+  <div id="joy" role="group" aria-label="Manette : avancer, reculer, se décaler"><i></i></div>
+  <div class="alt"><button type="button" id="monte" aria-label="Monter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" id="descend" aria-label="Descendre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  <p class="guide"><span class="t"><b>Glissez un doigt</b> pour regarder. <b>La manette</b> vous fait voler, les flèches montent et descendent.</span><span class="d"><b>Glissez</b> pour regarder. <b>Z Q S D</b> ou les flèches pour voler, <b>espace</b> et <b>C</b> pour monter et descendre.</span></p>
+
+  <div class="pied-visite">
+    <div id="vues" role="group" aria-label="Points de vue"></div>
+    <div class="frise">
+      <button type="button" id="prec" aria-label="Époque précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div id="pas"><b></b><input type="range" id="curseur" min="0" max="6" step="1" value="0" aria-label="Époque"></div>
+      <button type="button" id="suiv" aria-label="Époque suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div id="ans"></div>
+    </div>
+  </div>
+
+  <p id="alerte" role="status" hidden>Cette époque n’a pas pu se charger. Réessayez dans un instant.</p>
+  <div id="charge"><h1>La mosquée du Prophète <bdi>ﷺ</bdi> à travers les époques</h1><p>De 622 à aujourd’hui, à survoler librement.</p><div id="barre" role="progressbar" aria-label="Chargement"><i></i></div><noscript><p>Cette visite a besoin de JavaScript pour s’afficher.</p></noscript></div>
+  <div id="panne" hidden><h2>La 3D ne s’affiche pas</h2><p></p></div>
+</main>
+
+<script src="lieu.js" defer></script>
+<script src="textes.js" defer></script>
+<script src="../moteur3d.js" defer></script>
+<script src="../visite.js" defer></script>
+<script src="../../script.js" defer></script>
+</body>
+</html>

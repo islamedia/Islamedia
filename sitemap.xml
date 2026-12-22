@@ -3,6 +3,8 @@
   <url><loc>https://islamedia.fr/</loc></url>
   <url><loc>https://islamedia.fr/horaires/</loc></url>
   <url><loc>https://islamedia.fr/visite/</loc></url>
+  <url><loc>https://islamedia.fr/visite/kaaba/</loc></url>
+  <url><loc>https://islamedia.fr/visite/medine/</loc></url>
   <url><loc>https://islamedia.fr/coran/</loc></url>
   <url><loc>https://islamedia.fr/coran/1/</loc></url>
   <url><loc>https://islamedia.fr/coran/2/</loc></url>
@@ -123,6 +125,8 @@
   <url><loc>https://islamedia.fr/tr/</loc></url>
   <url><loc>https://islamedia.fr/tr/namaz-vakitleri/</loc></url>
   <url><loc>https://islamedia.fr/tr/sanal-tur/</loc></url>
+  <url><loc>https://islamedia.fr/tr/sanal-tur/kabe/</loc></url>
+  <url><loc>https://islamedia.fr/tr/sanal-tur/medine/</loc></url>
   <url><loc>https://islamedia.fr/tr/kuran/</loc></url>
   <url><loc>https://islamedia.fr/tr/kuran/1/</loc></url>
   <url><loc>https://islamedia.fr/tr/kuran/2/</loc></url>

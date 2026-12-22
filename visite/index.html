@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Visite 3D : la mosquée du Prophète ﷺ à travers les époques · Islamedia.fr</title>
-<meta name="description" content="Survolez librement la mosquée du Prophète ﷺ à Médine et faites défiler les époques : 622, 628, 650, 707, 1279, 1861 et aujourd’hui. Visite interactive en 3D, sans rien installer.">
+<title>Visites 3D : la Kaaba et la mosquée du Prophète ﷺ · Islamedia.fr</title>
+<meta name="description" content="Survolez librement la Kaaba et la mosquée du Prophète ﷺ, et faites défiler les époques, d’Abraham à aujourd’hui. Visites interactives en 3D, sans rien installer.">
 <meta name="theme-color" content="#17241E">
 <link rel="canonical" href="https://islamedia.fr/visite/">
 <link rel="alternate" hreflang="fr" href="https://islamedia.fr/visite/">
@@ -14,30 +14,33 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Islamedia.fr">
 <meta property="og:url" content="https://islamedia.fr/visite/">
-<meta property="og:title" content="Visite 3D : la mosquée du Prophète ﷺ à travers les époques · Islamedia.fr">
-<meta property="og:description" content="Survolez librement la mosquée du Prophète ﷺ à Médine et faites défiler les époques : 622, 628, 650, 707, 1279, 1861 et aujourd’hui. Visite interactive en 3D, sans rien installer.">
-<meta property="og:image" content="https://islamedia.fr/images/apercu-visite.jpg">
+<meta property="og:title" content="Visites 3D : la Kaaba et la mosquée du Prophète ﷺ · Islamedia.fr">
+<meta property="og:description" content="Survolez librement la Kaaba et la mosquée du Prophète ﷺ, et faites défiler les époques, d’Abraham à aujourd’hui. Visites interactives en 3D, sans rien installer.">
+<meta property="og:image" content="https://islamedia.fr/images/apercu-visites.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
-<link rel="preload" href="../polices/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../polices/scheherazade-new.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="visite.css">
 <script>
   (function () {
-    var d = document.documentElement, t = null;
+    var d = document.documentElement, t = null, r = null;
     d.classList.add("js");
-    try { t = localStorage.getItem("islamedia-theme"); } catch (e) {}
+    try { t = localStorage.getItem("islamedia-theme"); r = JSON.parse(localStorage.getItem("islamedia-coran") || "null"); } catch (e) {}
     if (t !== "clair" && t !== "sombre") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "sombre" : "clair";
     d.setAttribute("data-theme", t);
+    if (r) { if (r.ar === false && r[d.lang === "tr" ? "tr" : "fr"] === false) r.ar = true;
+             ["ar", "fr", "tr"].forEach(function (l) { if (r[l] === false) d.classList.add("sans-" + l); });
+             if (typeof r.taille === "number") d.style.setProperty("--taille-ar", r.taille); }
   })();
 </script>
+<style media="print">@page { size: A4; margin: 0; }</style>
 </head>
-<body class="page-visite">
-<a class="saut" href="#visite">Aller à la visite</a>
-<header class="entete">
+<body class="page-visites">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete est-defile entete--fixe">
   <div class="entete__in">
     <a class="logo" href="../" aria-label="Islamedia.fr, accueil"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
     <nav class="menu" id="menu" aria-label="Navigation principale">
@@ -60,43 +63,69 @@
     </div>
   </div>
 </header>
-
-<main id="visite">
-  <canvas id="gl" aria-label="Vue 3D de la mosquée du Prophète. Glisser pour regarder autour de soi."></canvas>
-  <div class="voile voile--haut"></div><div class="voile voile--bas"></div>
-
-  <div class="epoque">
-    <p id="an" aria-live="polite">622</p>
-    <p id="titre">Bâtie par le Prophète <bdi>ﷺ</bdi></p>
-    <p id="aire"></p>
-    <button type="button" id="plus" aria-expanded="false">En savoir plus</button>
-    <div class="fiche"><p id="texte"></p><p class="s" id="src"></p><p class="s">Évocation 3D : les dimensions suivent les sources ; maisons, palmeraies et décors sont imaginés.</p></div>
-  </div>
-  <div class="outils"><button type="button" id="bemp" aria-pressed="false">Murs de 622</button><button type="button" id="aide" aria-label="Aide sur les commandes">?</button></div>
-  <div id="emp" hidden>La mosquée de 622</div>
-
-  <div id="joy" role="group" aria-label="Manette : avancer, reculer, se décaler"><i></i></div>
-  <div class="alt"><button type="button" id="monte" aria-label="Monter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" id="descend" aria-label="Descendre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
-  <p class="guide"><span class="t"><b>Glissez un doigt</b> pour regarder. <b>La manette</b> vous fait voler, les flèches montent et descendent.</span><span class="d"><b>Glissez</b> pour regarder. <b>Z Q S D</b> ou les flèches pour voler, <b>espace</b> et <b>C</b> pour monter et descendre.</span></p>
-
-  <div class="pied-visite">
-    <div id="vues" role="group" aria-label="Points de vue"></div>
-    <div class="frise">
-      <button type="button" id="prec" aria-label="Époque précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div id="pas"><b></b><input type="range" id="curseur" min="0" max="6" step="1" value="0" aria-label="Époque"></div>
-      <button type="button" id="suiv" aria-label="Époque suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div id="ans"></div>
+<main id="contenu" class="visites">
+  <section class="horaires-tete">
+    <div class="conteneur">
+      <p class="surtitre">Visites 3D</p>
+      <h1 class="horaires-tete__titre">Visiter à travers les époques</h1>
+      <p class="horaires-tete__intro">Survolez librement deux lieux de l’islam et faites défiler les siècles. Rien à installer : tout se passe dans votre navigateur.</p>
     </div>
-  </div>
-
-  <p id="alerte" role="status" hidden>Cette époque n’a pas pu se charger. Réessayez dans un instant.</p>
-  <div id="charge"><h1>La mosquée du Prophète <bdi>ﷺ</bdi> à travers les époques</h1><p>De 622 à aujourd’hui, à survoler librement.</p><div id="barre" role="progressbar" aria-label="Chargement"><i></i></div><noscript><p>Cette visite a besoin de JavaScript pour s’afficher.</p></noscript></div>
-  <div id="panne" hidden><h2>La 3D ne s’affiche pas</h2><p></p></div>
+  </section>
+  <section class="section visites__liste">
+    <div class="conteneur">
+      <ul class="visites__grille">
+        <li class="carte visite-lieu" data-reveal>
+          <img src="../images/visite-kaaba.webp" width="960" height="720" alt="La Kaaba aujourd’hui, dans la cour de marbre, en 3D">
+          <div class="visite-lieu__corps">
+            <p class="serie__tag">La Mecque</p>
+            <h2><a class="lien-carte" href="kaaba/">La Kaaba</a></h2>
+            <p>D’Abraham à aujourd’hui : les Quraysh, les idoles, l’incendie, la crue… et l’intérieur.</p>
+            <p class="visite-lieu__ans">≈ 4 000 ans · 605 · 630 · 684 · 783 · 1631 · Auj.</p>
+            <span class="serie__lien">Commencer la visite <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </li>
+        <li class="carte visite-lieu" data-reveal style="--delai:.08s">
+          <img src="../images/visite-medine.webp" width="960" height="720" alt="La mosquée du Prophète aujourd’hui, en 3D" loading="lazy">
+          <div class="visite-lieu__corps">
+            <p class="serie__tag">Médine</p>
+            <h2><a class="lien-carte" href="medine/">La mosquée du Prophète <bdi>ﷺ</bdi></a></h2>
+            <p>De la cour de palmes de 622 aux parasols géants, en passant par le dôme vert et la Rawda.</p>
+            <p class="visite-lieu__ans">622 · 628 · 650 · 707 · 1279 · 1861 · Auj.</p>
+            <span class="serie__lien">Commencer la visite <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </li>
+      </ul>
+      <p class="visites__note">Évocations 3D : les dimensions suivent les sources, indiquées pour chaque époque. Les décors sont simplifiés. Les prophètes et leurs compagnons ne sont jamais représentés.</p>
+    </div>
+  </section>
 </main>
+<script>
+/* anciennes adresses : /visite/#1861 ouvre la mosquée du Prophète à la bonne époque */
+if (/^#(622|628|650|707|1279|1861|2026)$/.test(location.hash)) location.replace("medine/" + location.hash);
+</script>
 
-<script src="textes.js" defer></script>
-<script src="moteur3d.js" defer></script>
-<script src="visite.js" defer></script>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div>
+        <a class="logo" href="../"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
+        <p class="pied__slogan">Comprendre l’islam, sources à l’appui.</p>
+        <p class="pied__reseaux" data-si-reseau hidden><span>Suivez-nous :</span><a data-lien="instagram" hidden>Instagram</a><a data-lien="tiktok" hidden>TikTok</a><a data-lien="youtube" hidden>YouTube</a></p>
+      </div>
+      <nav aria-label="Liens du pied de page">
+        <a href="../coran/">Le Coran</a>
+        <a href="../horaires/">Horaires de prière</a>
+        <a href="./" aria-current="page">Visite 3D</a>
+        <a href="../#series">Nos séries</a>
+        <a href="../#methode">Notre méthode</a>
+        <a href="../mentions-legales.html">Mentions légales</a>
+        <a href="../tr/sanal-tur/" hreflang="tr" lang="tr" data-lien-langue>Türkçe</a>
+      </nav>
+    </div>
+    <p class="pied__sources">© <span data-annee>2026</span> Islamedia.fr · Visites 3D : évocations réalisées à partir des sources indiquées pour chaque époque.</p>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" hidden></div>
 <script src="../script.js" defer></script>
 </body>
 </html>

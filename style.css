@@ -644,6 +644,21 @@ h1, h2, h3 { margin: 0; font-family: var(--police-titre); font-weight: 800; line
 .lien-carte { color: inherit; text-decoration: none; }
 .lien-carte::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 
+/* Accueil des visites 3D (visite/ et tr/sanal-tur/) */
+main.visites { padding-top: var(--entete); }
+.visites__liste { padding-top: clamp(28px, 5vw, 56px); }
+.visites__grille { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 3vw, 30px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.visite-lieu { display: flex; flex-direction: column; }
+.visite-lieu img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s var(--doux); }
+.visite-lieu:hover img { transform: scale(1.035); }
+.visite-lieu__corps { position: relative; display: flex; flex-direction: column; gap: 9px; flex: 1; padding: 22px 24px 26px; background: var(--carte); }
+.visite-lieu h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
+.visite-lieu__corps > p:not(.serie__tag) { color: var(--texte-doux); }
+.visite-lieu__ans { font-size: .86rem; font-variant-numeric: tabular-nums; }
+.visite-lieu .serie__lien { margin-top: auto; padding-top: 8px; }
+.visites__note { margin-top: 26px; max-width: 70ch; font-size: .92rem; color: var(--texte-doux); }
+@media (prefers-reduced-motion: reduce) { .visite-lieu img, .visite-lieu:hover img { transition: none; transform: none; } }
+
 .sources-coran { margin: 30px 0 46px; padding: 22px 22px 18px; border-radius: 20px; background: var(--fond-alt); font-size: .9rem; line-height: 1.6; }
 .sources-coran h2 { font-size: 1.12rem; }
 .sources-coran ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 8px; }

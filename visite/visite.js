@@ -1,4 +1,5 @@
-/* VISITE 3D — époques, vol libre, points de vue. Les textes sont dans textes.js, le rendu dans moteur3d.js. */
+/* VISITE 3D — époques, vol libre, points de vue. Commun à tous les lieux : chaque lieu a son dossier, avec
+   lieu.js (époques, points de vue, zones), textes.js (français, turc) et data/ (modèles). Le rendu est dans moteur3d.js. */
 'use strict';
 /* gunzip en JavaScript (RFC 1951/1952), pour Safari 15 à 16.3 */
 function decompresse(u) {
@@ -15,32 +16,21 @@ function decompresse(u) {
 }
 {
 const $ = s => document.querySelector(s), NB = '\u202f';
-/* Repère : x vers l'est, z vers le sud (la qibla), y vers le haut ; l'origine est le centre de la mosquée de 622. Unités : mètres. */
 const L10N = TEXTES_VISITE[document.documentElement.lang] || TEXTES_VISITE.fr, nombre = new Intl.NumberFormat(document.documentElement.lang === 'tr' ? 'tr-TR' : 'fr-FR');
-/* Époques : surface (m²), hauteur du toit, zone d'ombre, points de vue [position, regard] dans l'ordre des noms de textes.js */
-const EPOQUES = [
-  { id: '622', m2: 1050, toit: 3, box: [-75, 75, 14, -75, 75], pts: [[[30, 34, 50], [-1, 0, -2]], [[6.5, 1.75, -9.5], [-5, 1.7, 13]], [[-11.5, 1.7, 9.2], [8, 1.7, 15]], [[-96, 17, 92], [4, 2, -4]]] },
-  { id: '628', m2: 2475, toit: 3, box: [-90, 80, 14, -85, 75], pts: [[[34, 42, 58], [-9, 0, -7]], [[9, 1.75, -22], [-14, 1.8, 12]], [[-27, 1.7, 9.5], [8, 1.8, 15]]] },
-  { id: '650', m2: 4071, toit: 5.5, box: [-95, 80, 16, -95, 80], pts: [[[48, 44, 72], [-16, 0, -10]], [[2, 2, -20], [-28, 3.6, 22]], [[-44, 2.1, 14.6], [20, 2.6, 18]]] },
-  { id: '707', m2: 6440, toit: 8, box: [-130, 100, 32, -140, 95], pts: [[[72, 56, 98], [-14, 2, -22]], [[-14, 2.2, -50], [-17, 7, 10]], [[-40, 2.4, 12.6], [20, 3.6, 14]], [[58, 26, 60], [24, 17, 24]]] },
-  { id: '1279', m2: 0, toit: 8, box: [-130, 100, 62, -140, 95], pts: [[[-6, 27, 58], [19, 14, 9]], [[70, 58, 96], [-8, 4, -20]], [[-14, 2.2, -50], [12, 10, 8]]] },
-  { id: '1861', m2: 10303, toit: 8.8, box: [-130, 105, 62, -170, 100], pts: [[[86, 62, 112], [-10, 3, -36]], [[-4, 25, 56], [19, 15.5, 9]], [[-12, 2.2, -78], [-10, 7, 0]], [[-50, 2.3, 12.5], [14, 3.4, 12.5]]] },
-  { id: '2026', m2: 98326, toit: 9, box: [-345, 350, 108, -385, 185], pts: [[[64, 150, 262], [-8, 0, -84]], [[-8, 24, 62], [18, 15, 8]], [[-15, 3.2, 5.2], [14, 2.1, 9.6]], [[12.4, 3.2, 12.4], [-8, 2.4, 8.8]], [[40, 3.2, 62], [86, 9, 38]], [[-100, 3.2, -172], [40, 5, -172]], [[150, 62, 150], [-20, 34, -80]]] }
-].map(e => { const t = L10N.epoques[e.id]; return { ...e, an: e.id, titre: t.titre, texte: t.texte, src: t.src, aire: e.m2 ? `≈\u202f${nombre.format(e.m2)} m²` : '', vues: e.pts.map(([p, l], i) => [t.vues[i], p, l]) }; });
-/* On n'entre pas dans la chambre du Prophète ﷺ ni sous son dôme : la caméra glisse autour. */
-const CHAMBRES = [15, 20.8, 3.6, -5.8, 12], ENCEINTE = [15.3, 27, 6.6, 1, 15.5], GRILLE = [14.6, 27.5, 8.8, 3, 16], ZONES = { 622: [CHAMBRES], 628: [CHAMBRES], 707: [ENCEINTE], 1279: [ENCEINTE], 1861: [GRILLE], 2026: [GRILLE] }, DOME = { 1279: 1, 1861: 1, 2026: 1 };
-const RECT = [[-15, .3, 17.5], [15, .3, 17.5], [15, .3, -17.5], [-15, .3, -17.5], [-15, .3, 17.5]];
-const ATTENDU = 1855106; /* octets du premier chargement, pour la barre */
+const EPOQUES = LIEU.epoques.map(e => { const t = L10N.epoques[e.id], an = t.an || e.id; return { ...e, an, court: t.court || an, titre: t.titre, texte: t.texte, src: t.src, aire: t.mesure || (e.m2 ? `≈\u202f${nombre.format(e.m2)} m²` : ''), vues: e.pts.map(([p, l], i) => [t.vues[i], p, l]) }; });
+const ZONES = LIEU.zones || {}, DOME = LIEU.domes || {}, RECT = LIEU.trace, DEDANS = LIEU.dedans, LIM = LIEU.limite || { x: 0, z: -60, r: 760, y: 430 };
+/* la salle intérieure (si le lieu en a une) : on y entre par un point de vue, et on y reste tant qu'on n'en choisit pas un autre */
+const interieur = p => !!DEDANS && EPOQUES[cour].id === DEDANS.id && p[0] > DEDANS.b[0] - .3 && p[0] < DEDANS.b[1] + .3 && p[1] > DEDANS.b[2] - 1 && p[1] < DEDANS.b[3] + .5 && p[2] > DEDANS.b[4] - .3 && p[2] < DEDANS.b[5] + .3;
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, tactile = matchMedia('(pointer: coarse)').matches;
-const cv = $('#gl'); let mo; const DATA = new URL('data/', document.currentScript.src).href;
+const cv = $('#gl'); let mo; const DATA = LIEU.data;
 /* ---------- chargement ---------- */
-let recu = 0; const attendu = ATTENDU;
+let recu = 0; const attendu = LIEU.attendu;                  // octets du premier chargement, pour la barre
 /* Les modèles (.geo) sont compressés (gzip) ; decompresse() sert aux navigateurs qui n'ont pas DecompressionStream. */
 const lire = async (nom, compte) => { const b = await telecharge(nom, compte), u = new Uint8Array(b); if (u[0] !== 31 || u[1] !== 139) return b; if ('DecompressionStream' in window) return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return decompresse(u).buffer; };
 async function telecharge(nom, compte) { const r = await fetch(DATA + nom); if (!r.ok) throw new Error(nom + ' ' + r.status); if (!compte || !r.body) return r.arrayBuffer(); const R = r.body.getReader(), P = []; let n = 0; for (;;) { const { done, value } = await R.read(); if (done) break; P.push(value); n += value.length; recu += value.length; avance(); } const o = new Uint8Array(n); let k = 0; for (const p of P) { o.set(p, k); k += p.length; } return o.buffer; }
 const image = async (nom, compte) => { const b = new Blob([await lire(nom, compte)], { type: 'image/webp' }), u = URL.createObjectURL(b), i = new Image(); i.src = u; await i.decode(); URL.revokeObjectURL(u); return i; };
 const avance = () => { const p = Math.min(1, recu / attendu); $('#barre i').style.transform = `scaleX(${p})`; };
-const prets = {}; const charge = id => prets[id] || (prets[id] = (async () => { const e = EPOQUES.find(q => q.id === id), b = await lire(id + '.geo', id === EPOQUES[0].id && !mo.eres[id]), E = mo.ere(id, b, e.box); if (!mo.skies[E.sky]) mo.ciel(E.sky, await image(`ciel_${E.sky}.webp`)); return E; })().catch(x => { delete prets[id]; throw x; }));
+const prets = {}; const charge = id => prets[id] || (prets[id] = (async () => { const e = EPOQUES.find(q => q.id === id); for (const x of e.avec || []) await (prets['+' + x] || (prets['+' + x] = lire(x + '.geo').then(b => mo.modeles(b)).catch(q => { delete prets['+' + x]; throw q; }))); const b = await lire(id + '.geo', id === EPOQUES[0].id && !mo.eres[id]), E = mo.ere(id, b, e.box); if (!mo.skies[E.sky]) mo.ciel(E.sky, await image(`ciel_${E.sky}.webp`)); return E; })().catch(x => { delete prets[id]; throw x; }));
 /* ---------- caméra ---------- */
 const cam = { p: [60, 60, 110], yaw: -.45, pitch: -.4, roll: 0, fov: 1, v: [0, 0, 0], r: null, u: null, f: null };
 const vise = (p, l) => { const d = [l[0] - p[0], l[1] - p[1], l[2] - p[2]]; return [Math.atan2(d[0], -d[2]), Math.atan2(d[1], Math.hypot(d[0], d[2]))]; };
@@ -51,13 +41,13 @@ function vaVers(p, l, duree) { const [y, t] = vise(p, l), d = Math.hypot(p[0] - 
 const cle = {}, joy = { x: 0, y: 0 }, haut = { v: 0 }; let regard = [0, 0], fin = 0;
 /* ---------- époques ---------- */
 let cour = 0, A = null, B = null, front = null, veut = 0;
-function carte(k) { const e = EPOQUES[k]; $('#an').textContent = e.an; $('#titre').textContent = e.titre; $('#aire').textContent = e.aire; $('#aire').hidden = !e.aire; $('#texte').textContent = e.texte; $('#src').textContent = e.src; $('#curseur').value = k; $('#curseur').setAttribute('aria-valuetext', `${e.an}, ${e.titre}`); $('#pas').style.setProperty('--k', k / (EPOQUES.length - 1)); document.querySelectorAll('#ans button').forEach((b, i) => b.setAttribute('aria-current', i === k)); $('#vues').replaceChildren(...e.vues.map(([n, p, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => vaVers(p, l); return b; })); $('#vues').scrollLeft = 0; }
+function carte(k) { const e = EPOQUES[k]; $('#an').textContent = e.an; $('#an').classList.toggle('long', e.an.length > 5); $('#titre').textContent = e.titre; $('#aire').textContent = e.aire; $('#aire').hidden = !e.aire; $('#texte').textContent = e.texte; $('#src').textContent = e.src; $('#curseur').value = k; $('#curseur').setAttribute('aria-valuetext', `${e.an}, ${e.titre}`); $('#pas').style.setProperty('--k', k / (EPOQUES.length - 1)); document.querySelectorAll('#ans button').forEach((b, i) => b.setAttribute('aria-current', i === k)); $('#vues').replaceChildren(...e.vues.map(([n, p, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => vaVers(p, l); return b; })); $('#vues').scrollLeft = 0; }
 async function aller(k, vue) {
   k = Math.max(0, Math.min(EPOQUES.length - 1, k)); veut = k; if (k === cour && A && !vue) { carte(k); return; } carte(k); const e = EPOQUES[k]; document.body.classList.toggle('attente', !mo.eres[e.id]);
   let E; try { E = await charge(e.id); } catch (x) { document.body.classList.remove('attente'); $('#alerte').hidden = false; return; } document.body.classList.remove('attente'); $('#alerte').hidden = true; if (veut !== k) return;
   if (front) { A = B; B = null; front = null; }
   try { history.replaceState(null, '', '#' + e.id); } catch (x) {} cour = k; if (!A || calme) { A = E; mo.active(E, 0); reveille(); } else if (A !== E) { mo.active(E, A.slot === 0 ? 1 : 0); B = E; front = { t: 0, c: [0, 0] }; reveille(); }
-  if (vue !== undefined) vaVers(e.vues[vue][1], e.vues[vue][2]); else if (cam.p[1] < 9 && Math.hypot(cam.p[0], cam.p[2]) < 130 && !calme) vaVers(e.vues[0][1], e.vues[0][2], 2.6);   // les murs changent : on reprend de la hauteur
+  if (vue !== undefined) vaVers(e.vues[vue][1], e.vues[vue][2]); else if (cam.p[1] < 9 && Math.hypot(cam.p[0], cam.p[2]) < (LIEU.pres || 130) && !calme) vaVers(e.vues[0][1], e.vues[0][2], 2.6);   // les murs changent : on reprend de la hauteur
   const s = [k + 1, k - 1, k + 2].filter(i => EPOQUES[i]); for (const i of s) await charge(EPOQUES[i].id).catch(() => {});
 }
 /* ---------- boucle : on ne dessine que si quelque chose bouge ---------- */
@@ -65,17 +55,17 @@ let actif = false, net = false, t0 = 0, repos = 0, ech = 1, lent = 0; const lign
 function taille() { const d = Math.min(devicePixelRatio || 1, 2) * ech, w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
 function reveille() { repos = 0; if (!actif && mo && A) { actif = true; t0 = performance.now(); requestAnimationFrame(tour); } }
 function contourne(dt) {
-  const id = EPOQUES[cour].id, p = cam.p, m = 26 * dt; let dx = 0, dz = 0;
+  const id = EPOQUES[cour].id, p = cam.p, m = 26 * dt; let dx = 0, dz = 0; if (interieur(p)) { const b = DEDANS.b, q = p.slice(); for (let i = 0; i < 3; i++) p[i] = Math.max(b[2 * i], Math.min(b[2 * i + 1], p[i])); for (const [x, z, R] of DEDANS.piliers || []) { const d = Math.hypot(p[0] - x, p[2] - z) || .01; if (d < R) { p[0] = x + (p[0] - x) / d * R; p[2] = z + (p[2] - z) / d * R; } } return Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) > 1e-3; }
   for (const [x0, x1, y1, z0, z1] of ZONES[id] || []) if (p[1] < y1 && p[0] > x0 && p[0] < x1 && p[2] > z0 && p[2] < z1) { const D = [[x0 - p[0], 0], [x1 - p[0], 0], [0, z0 - p[2]], [0, z1 - p[2]]].sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0]; [dx, dz] = D; }
-  if (DOME[id] && p[1] > 8.6 && p[1] < 27.4) { const x = p[0] - 20.5, z = p[2] - 9, d = Math.hypot(x, z) || .01, R = 9.4 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, p[1] - 17) / 10.4, 2))); if (d < R) { dx = x / d * (R - d); dz = z / d * (R - d); } }
+  const D_ = DOME[id]; if (D_ && p[1] > D_.y0 && p[1] < D_.y1) { const x = p[0] - D_.x, z = p[2] - D_.z, d = Math.hypot(x, z) || .01, R = D_.r * Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, p[1] - D_.b) / D_.h, 2))); if (d < R) { dx = x / d * (R - d); dz = z / d * (R - d); } }
   const l = Math.hypot(dx, dz); if (l < 1e-4) return false; const k = Math.min(1, m / l); p[0] += dx * k; p[2] += dz * k; return true;
 }
 function avanceCam(dt) {
   if (vol) { vol.t += dt; const u = lisse(Math.min(1, vol.t / vol.T)); for (let i = 0; i < 3; i++) cam.p[i] = vol.a[i] + (vol.b[i] - vol.a[i]) * u; cam.p[1] += vol.arc * Math.sin(Math.PI * u); cam.yaw = vol.y0 + vol.dy * u; cam.pitch = vol.p0 + (vol.p1 - vol.p0) * u; cam.roll *= Math.exp(-dt * 6); if (vol.t >= vol.T) vol = null; return true; }
-  const k = cle, mx = joy.x + (k.d ? 1 : 0) - (k.q ? 1 : 0), mz = -joy.y + (k.z ? 1 : 0) - (k.s ? 1 : 0), my = haut.v + (k.e ? 1 : 0) - (k.a ? 1 : 0), vit = Math.max(4.5, Math.min(95, 5 + Math.max(0, cam.p[1] - 2) * .62)) * (k.maj ? 2.2 : 1), a = cam.yaw;
+  const k = cle, mx = joy.x + (k.d ? 1 : 0) - (k.q ? 1 : 0), mz = -joy.y + (k.z ? 1 : 0) - (k.s ? 1 : 0), my = haut.v + (k.e ? 1 : 0) - (k.a ? 1 : 0), vit = (interieur(cam.p) ? 2.2 : Math.max(4.5, Math.min(95, 5 + Math.max(0, cam.p[1] - 2) * .62))) * (k.maj ? 2.2 : 1), a = cam.yaw;
   const w = [(Math.sin(a) * mz + Math.cos(a) * mx) * vit, my * vit * .62, (-Math.cos(a) * mz + Math.sin(a) * mx) * vit], g = 1 - Math.exp(-dt * 4.2); for (let i = 0; i < 3; i++) { cam.v[i] += (w[i] - cam.v[i]) * g; cam.p[i] += cam.v[i] * dt; }
   const r = 1 - Math.exp(-dt * 16), dx = regard[0] * r, dy = regard[1] * r; regard[0] -= dx; regard[1] -= dy; cam.yaw += dx; cam.pitch = Math.max(-1.45, Math.min(1.2, cam.pitch + dy)); if (fin) { const q = fin * (1 - Math.exp(-dt * 9)); fin -= q; for (let i = 0; i < 3; i++) cam.p[i] += cam.f[i] * q; }
-  cam.roll += ((-mx * .055 - dx * .9) - cam.roll) * (1 - Math.exp(-dt * 5)); cam.p[1] = Math.max(1.6, Math.min(430, cam.p[1])); const d = Math.hypot(cam.p[0], cam.p[2] + 60); if (d > 760) { cam.p[0] *= 760 / d; cam.p[2] = (cam.p[2] + 60) * 760 / d - 60; }
+  cam.roll += ((-mx * .055 - dx * .9) - cam.roll) * (1 - Math.exp(-dt * 5)); cam.p[1] = Math.max(1.6, Math.min(LIM.y, cam.p[1])); const d = Math.hypot(cam.p[0] - LIM.x, cam.p[2] - LIM.z); if (d > LIM.r) { cam.p[0] = LIM.x + (cam.p[0] - LIM.x) * LIM.r / d; cam.p[2] = LIM.z + (cam.p[2] - LIM.z) * LIM.r / d; }
   const pousse = contourne(dt); return pousse || Math.hypot(...cam.v) > .02 || Math.abs(regard[0]) + Math.abs(regard[1]) > 2e-4 || Math.abs(fin) > .01 || Math.abs(cam.roll) > 5e-4 || mx || mz || my;
 }
 function tour(t) {
@@ -86,7 +76,7 @@ function tour(t) {
   if (net) net = false; else if (dt > .034) { lent += dt; if (lent > .7 && ech > .5) { ech = Math.max(.5, ech * .82); lent = 0; } } else lent = Math.max(0, lent - dt * .5);
   if (!vie && ++repos > 3) { actif = false; if (ech < 1) { const e = ech; ech = 1; taille(); mo.dessine(cam, A, B, R, [0, 0], emprise ? lignes : []); ech = Math.min(1, e * 1.12); net = true; } return; } if (vie) repos = 0; requestAnimationFrame(tour);
 }
-function etiquette() { const e = $('#emp'); if (!emprise) { e.hidden = true; return; } const q = mo.projeter([0, 1, -17.5]); if (!q || q[0] < .02 || q[0] > .98 || q[1] < .05 || q[1] > .8) { e.hidden = true; return; } e.hidden = false; e.style.transform = `translate(${q[0] * cv.clientWidth}px,${q[1] * cv.clientHeight}px) translate(-50%,-130%)`; }
+function etiquette() { const e = $('#emp'); if (!emprise) { e.hidden = true; return; } const q = mo.projeter(LIEU.etiquette); if (!q || q[0] < .02 || q[0] > .98 || q[1] < .05 || q[1] > .8) { e.hidden = true; return; } e.hidden = false; e.style.transform = `translate(${q[0] * cv.clientWidth}px,${q[1] * cv.clientHeight}px) translate(-50%,-130%)`; }
 /* ---------- commandes ---------- */
 { const P = new Map(); let ecartement = 0, milieu = null; const S = () => 2.6 / Math.min(cv.clientWidth, cv.clientHeight);
   cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); vol = null; if (P.size === 2) { const [a, b] = [...P.values()]; ecartement = Math.hypot(a[0] - b[0], a[1] - b[1]); milieu = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } document.body.classList.add('vu'); reveille(); });
@@ -98,7 +88,7 @@ function etiquette() { const e = $('#emp'); if (!emprise) { e.hidden = true; ret
 for (const [s, v] of [['#monte', 1], ['#descend', -1]]) { const b = $(s), on = e => { b.setPointerCapture(e.pointerId); vol = null; haut.v = v; reveille(); }, off = () => { haut.v = 0; }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { haut.v = v; reveille(); e.preventDefault(); } }); b.addEventListener('keyup', off); b.addEventListener('blur', off); b.addEventListener('contextmenu', e => e.preventDefault()); }
 { const M = { KeyW: 'z', KeyS: 's', KeyA: 'q', KeyD: 'd', ArrowUp: 'z', ArrowDown: 's', ArrowLeft: 'q', ArrowRight: 'd', KeyE: 'e', Space: 'e', KeyQ: 'a', KeyC: 'a', ShiftLeft: 'maj', ShiftRight: 'maj' }; addEventListener('keydown', e => { if (/INPUT|BUTTON/.test(e.target.tagName) && /Arrow|Space/.test(e.code)) return; const k = M[e.code]; if (!k || e.metaKey || e.ctrlKey) return; cle[k] = true; vol = null; reveille(); }); addEventListener('keyup', e => { const k = M[e.code]; if (k) cle[k] = false; }); addEventListener('blur', () => { for (const k in cle) cle[k] = false; }); }
 $('#curseur').max = EPOQUES.length - 1; $('#curseur').addEventListener('input', e => aller(+e.target.value));
-$('#ans').replaceChildren(...EPOQUES.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i === EPOQUES.length - 1 ? L10N.auj : e.an; b.setAttribute('aria-label', `${e.an} : ${e.titre}`); b.onclick = () => aller(i); return b; }));
+$('#ans').replaceChildren(...EPOQUES.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i === EPOQUES.length - 1 ? L10N.auj : e.court; b.setAttribute('aria-label', `${e.an} : ${e.titre}`); b.onclick = () => aller(i); return b; }));
 $('#prec').onclick = () => aller(veut - 1); $('#suiv').onclick = () => aller(veut + 1);
 $('#plus').onclick = () => { const o = document.body.classList.toggle('lire'); $('#plus').setAttribute('aria-expanded', o); $('#plus').textContent = o ? L10N.fermer : L10N.savoir; };
 $('#bemp').onclick = () => { emprise = !emprise; $('#bemp').setAttribute('aria-pressed', emprise); reveille(); };
@@ -108,7 +98,7 @@ addEventListener('resize', reveille); document.addEventListener('visibilitychang
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); $('#panne').hidden = false; });
 /* ---------- départ ---------- */
 (async () => {
-  try { mo = new Moteur(cv, tactile); } catch (e) { document.body.classList.add('sans3d'); $('#charge').hidden = true; $('#panne').hidden = false; $('#panne p').textContent = L10N.sans3d; return; }
+  try { mo = new Moteur(cv, tactile); mo.ici = LIEU.ici || (() => false); } catch (e) { document.body.classList.add('sans3d'); $('#charge').hidden = true; $('#panne').hidden = false; $('#panne p').textContent = L10N.sans3d; return; }
   try {
     const dep = Math.max(0, EPOQUES.findIndex(e => '#' + e.id === location.hash)); carte(dep);
     const [c, a, b] = await Promise.all([lire('commun.geo', true), image('tex_a.webp', true), image('tex_b.webp', true)]); mo.commun(c); mo.textures(a, 'ta'); mo.textures(b, 'tb'); const v = EPOQUES[dep].vues[0]; cam.p = [v[1][0] * 1.7, v[1][1] * 2.3, v[1][2] * 1.8]; [cam.yaw, cam.pitch] = vise(cam.p, v[2]); axes();

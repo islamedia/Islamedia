@@ -13,8 +13,9 @@ données, pas de logiciel à installer.
                           lecture page par page (coran/page/)
   mushaf.js ............. la lecture page par page (rien à modifier)
   horaires/ ............. les horaires de prière (page et liste des villes)
-  visite/ ............... la visite 3D de la mosquée du Prophète ﷺ (page,
-                          textes, moteur et données 3D) ; voir la partie 9
+  visite/ ............... les visites 3D : la Kaaba (visite/kaaba/) et la
+                          mosquée du Prophète ﷺ (visite/medine/) ; voir la
+                          partie 9
   tr/ ................... la version turque du site : accueil (tr/index.html),
                           Kur’an (tr/kuran/), namaz vakitleri
                           (tr/namaz-vakitleri/), 3D sanal tur
@@ -236,30 +237,40 @@ laisser, ils ne gênent pas.
    préfères en changer.
 
 
-9. VISITE 3D (visite/ et tr/sanal-tur/)
----------------------------------------
- • En ligne depuis le 22/12/2026. Adresses : islamedia.fr/visite et, en turc,
-   islamedia.fr/tr/sanal-tur. L'onglet « Visite 3D » (« Sanal tur ») est dans
-   le menu et en bas de toutes les pages ; l'accueil a aussi un bouton.
- • Sept époques : 622, 628, 650, 707, 1279, 1861 et aujourd'hui. Une adresse
-   peut ouvrir directement une époque : islamedia.fr/visite/#1861
-   (#622, #628, #650, #707, #1279, #1861 ou #2026).
- • Tous les textes, en français et en turc, sont dans un seul fichier :
-   visite/textes.js. Les titres et l'aide de la page sont dans
-   visite/index.html et tr/sanal-tur/index.html.
- • visite/data/ contient les modèles 3D (fichiers .geo compressés) et les
-   textures : ne les renomme pas. moteur3d.js est le moteur d'affichage :
-   rien à modifier. Tout est hébergé sur le site : aucun service extérieur,
+9. VISITES 3D (visite/ et tr/sanal-tur/)
+----------------------------------------
+ • Deux lieux, chacun à travers sept époques :
+   - la Kaaba : islamedia.fr/visite/kaaba (tr/sanal-tur/kabe), en ligne
+     depuis le 23/12/2026 ;
+   - la mosquée du Prophète ﷺ : islamedia.fr/visite/medine
+     (tr/sanal-tur/medine), en ligne depuis le 22/12/2026.
+   L'onglet « Visite 3D » (« Sanal tur ») ouvre une page d'accueil où l'on
+   choisit le lieu : islamedia.fr/visite et islamedia.fr/tr/sanal-tur.
+ • Une adresse peut ouvrir directement une époque :
+   islamedia.fr/visite/kaaba/#1631 (#abraham, #605, #630, #684, #783, #1631
+   ou #2026) ; islamedia.fr/visite/medine/#1861 (#622, #628, #650, #707,
+   #1279, #1861 ou #2026). Les anciennes adresses de Médine, comme
+   islamedia.fr/visite/#1861, sont redirigées toutes seules.
+ • Tous les textes d'un lieu, en français et en turc, sont dans un seul
+   fichier : visite/kaaba/textes.js et visite/medine/textes.js. Les titres
+   et l'aide sont dans les pages index.html de chaque lieu.
+ • lieu.js contient les points de vue, et data/ les modèles 3D (fichiers
+   .geo compressés) et les textures : ne les renomme pas. moteur3d.js,
+   visite.js et visite.css, communs aux deux lieux, sont dans visite/ : rien
+   à modifier. Tout est hébergé sur le site : aucun service extérieur,
    aucune donnée enregistrée.
- • Poids : environ 2 Mo pour la première époque ; les autres se chargent
-   quand on les ouvre (moins de 8 Mo en tout).
- • C'est une évocation : les surfaces et les dates suivent les sources
-   (Saudipedia, Madain Project, al-Bukhârî, Muslim) ; les maisons, les
-   palmeraies et les décors sont imaginés. Le Prophète ﷺ n'est jamais
-   représenté, et sa chambre reste fermée : on ne peut pas y entrer.
- • La toute première mosquée de l'islam est celle de Qubâ, pas celle-ci : le
-   texte de 622 le précise. Ne l'appelle jamais « la première mosquée ».
- • Attention : la visite et son onglet ont été ajoutés directement dans le
-   dépôt GitHub. C'est lui la version à jour du site. Si le site est un jour
-   refabriqué à partir d'un ancien ZIP, repars toujours du dépôt, sinon
+ • Poids : environ 2 Mo pour la première époque de chaque lieu ; les autres
+   se chargent quand on les ouvre (moins de 9 Mo en tout par lieu).
+ • Ce sont des évocations : les dimensions et les dates suivent les sources
+   indiquées sur chaque fiche ; les maisons, la ville et les décors sont
+   imaginés ou simplifiés. Les prophètes ne sont jamais représentés. À
+   Médine, la chambre du Prophète ﷺ reste fermée. À La Mecque, les idoles
+   sont de simples pierres dressées, et l'intérieur de la Kaaba est une
+   évocation simplifiée.
+ • La toute première mosquée de l'islam est celle de Qubâ, pas celle du
+   Prophète ﷺ : le texte de 622 le précise. Ne l'appelle jamais « la
+   première mosquée ».
+ • Attention : les visites et leur onglet ont été ajoutés directement dans
+   le dépôt GitHub. C'est lui la version à jour du site. Si le site est un
+   jour refabriqué à partir d'un ancien ZIP, repars toujours du dépôt, sinon
    l'onglet disparaît.
