@@ -13,9 +13,12 @@ données, pas de logiciel à installer.
                           lecture page par page (coran/page/)
   mushaf.js ............. la lecture page par page (rien à modifier)
   horaires/ ............. les horaires de prière (page et liste des villes)
+  visite/ ............... la visite 3D de la mosquée du Prophète ﷺ (page,
+                          textes, moteur et données 3D) ; voir la partie 9
   tr/ ................... la version turque du site : accueil (tr/index.html),
                           Kur’an (tr/kuran/), namaz vakitleri
-                          (tr/namaz-vakitleri/), yasal bilgiler
+                          (tr/namaz-vakitleri/), 3D sanal tur
+                          (tr/sanal-tur/), yasal bilgiler
   horaires.js ........... le calcul des horaires (rien à modifier)
   style.css ............. l'apparence (couleurs, polices, animations)
   script.js ............. les animations et le bloc RÉGLAGES (tes liens)
@@ -25,7 +28,7 @@ données, pas de logiciel à installer.
                           Pour l'arabe : Scheherazade New 4.400 de SIL, réglée pour
                           écrire la kasra sous la lettre quand il y a une chadda
                           (ٱلدِّينِ).
-  images/ ............... motif, favicon, icône iPhone, aperçu de partage
+  images/ ............... motif, favicon, icône iPhone, aperçus de partage
   CNAME ................. indique à GitHub Pages ton adresse : islamedia.fr
   robots.txt, sitemap.xml  pour Google
   .nojekyll ............. fichier technique pour GitHub Pages (il peut être caché)
@@ -232,3 +235,31 @@ laisser, ils ne gênent pas.
    existent (« Zellige doré » et « Moucharabieh ») : demande-les si tu
    préfères en changer.
 
+
+9. VISITE 3D (visite/ et tr/sanal-tur/)
+---------------------------------------
+ • En ligne depuis le 22/12/2026. Adresses : islamedia.fr/visite et, en turc,
+   islamedia.fr/tr/sanal-tur. L'onglet « Visite 3D » (« Sanal tur ») est dans
+   le menu et en bas de toutes les pages ; l'accueil a aussi un bouton.
+ • Sept époques : 622, 628, 650, 707, 1279, 1861 et aujourd'hui. Une adresse
+   peut ouvrir directement une époque : islamedia.fr/visite/#1861
+   (#622, #628, #650, #707, #1279, #1861 ou #2026).
+ • Tous les textes, en français et en turc, sont dans un seul fichier :
+   visite/textes.js. Les titres et l'aide de la page sont dans
+   visite/index.html et tr/sanal-tur/index.html.
+ • visite/data/ contient les modèles 3D (fichiers .geo compressés) et les
+   textures : ne les renomme pas. moteur3d.js est le moteur d'affichage :
+   rien à modifier. Tout est hébergé sur le site : aucun service extérieur,
+   aucune donnée enregistrée.
+ • Poids : environ 2 Mo pour la première époque ; les autres se chargent
+   quand on les ouvre (moins de 8 Mo en tout).
+ • C'est une évocation : les surfaces et les dates suivent les sources
+   (Saudipedia, Madain Project, al-Bukhârî, Muslim) ; les maisons, les
+   palmeraies et les décors sont imaginés. Le Prophète ﷺ n'est jamais
+   représenté, et sa chambre reste fermée : on ne peut pas y entrer.
+ • La toute première mosquée de l'islam est celle de Qubâ, pas celle-ci : le
+   texte de 622 le précise. Ne l'appelle jamais « la première mosquée ».
+ • Attention : la visite et son onglet ont été ajoutés directement dans le
+   dépôt GitHub. C'est lui la version à jour du site. Si le site est un jour
+   refabriqué à partir d'un ancien ZIP, repars toujours du dépôt, sinon
+   l'onglet disparaît.

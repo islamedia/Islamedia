@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D sanal tur: Çağlar boyunca Mescid-i Nebevî · Islamedia.fr</title>
+<meta name="description" content="Medine’deki Mescid-i Nebevî’nin üzerinde serbestçe uçun ve dönemler arasında geçin: 622, 628, 650, 707, 1279, 1861 ve bugün. Hiçbir şey yüklemeden, etkileşimli 3D tur.">
+<meta name="theme-color" content="#17241E">
+<link rel="canonical" href="https://islamedia.fr/tr/sanal-tur/">
+<link rel="alternate" hreflang="fr" href="https://islamedia.fr/visite/">
+<link rel="alternate" hreflang="tr" href="https://islamedia.fr/tr/sanal-tur/">
+<link rel="alternate" hreflang="x-default" href="https://islamedia.fr/visite/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Islamedia.fr">
+<meta property="og:url" content="https://islamedia.fr/tr/sanal-tur/">
+<meta property="og:title" content="3D sanal tur: Çağlar boyunca Mescid-i Nebevî · Islamedia.fr">
+<meta property="og:description" content="Medine’deki Mescid-i Nebevî’nin üzerinde serbestçe uçun ve dönemler arasında geçin: 622, 628, 650, 707, 1279, 1861 ve bugün. Hiçbir şey yüklemeden, etkileşimli 3D tur.">
+<meta property="og:image" content="https://islamedia.fr/images/apercu-sanal-tur.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="preload" href="../../polices/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../visite/visite.css">
+<script>
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add("js");
+    try { t = localStorage.getItem("islamedia-theme"); } catch (e) {}
+    if (t !== "clair" && t !== "sombre") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "sombre" : "clair";
+    d.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body class="page-visite">
+<a class="saut" href="#visite">Tura geç</a>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="../" aria-label="Islamedia.fr, ana sayfa"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
+    <nav class="menu" id="menu" aria-label="Ana menü">
+      <a href="../kuran/">Kur’an</a>
+      <a href="../namaz-vakitleri/">Namaz vakitleri</a>
+      <a href="./" aria-current="page">Sanal tur</a>
+      <a href="../#verset">Günün ayeti</a>
+      <a href="../#methode">Yöntemimiz</a>
+      <a href="../#bientot">Yakında</a>
+      <a href="../#contact">İletişim</a>
+    </nav>
+    <div class="entete__actions">
+      <a class="icone-btn lien-langue" href="../../visite/" hreflang="fr" lang="fr" title="Français" data-lien-langue><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a>
+      <button class="icone-btn" type="button" data-theme-bascule aria-label="Koyu moda geç" aria-pressed="false">
+        <svg class="ico-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/></svg>
+        <svg class="ico-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+      <button class="icone-btn burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="visite">
+  <canvas id="gl" aria-label="Mescid-i Nebevî’nin 3D görünümü. Etrafa bakmak için sürükleyin."></canvas>
+  <div class="voile voile--haut"></div><div class="voile voile--bas"></div>
+
+  <div class="epoque">
+    <p id="an" aria-live="polite">622</p>
+    <p id="titre">Hz. Peygamber <bdi>ﷺ</bdi> inşa etti</p>
+    <p id="aire"></p>
+    <button type="button" id="plus" aria-expanded="false">Daha fazla bilgi</button>
+    <div class="fiche"><p id="texte"></p><p class="s" id="src"></p><p class="s">3D canlandırma: ölçüler kaynaklara dayanır; evler, hurmalıklar ve süslemeler temsilîdir.</p></div>
+  </div>
+  <div class="outils"><button type="button" id="bemp" aria-pressed="false">622 duvarları</button><button type="button" id="aide" aria-label="Kullanım yardımı">?</button></div>
+  <div id="emp" hidden>622’deki mescit</div>
+
+  <div id="joy" role="group" aria-label="Kumanda kolu: ileri, geri, yana"><i></i></div>
+  <div class="alt"><button type="button" id="monte" aria-label="Yüksel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" id="descend" aria-label="Alçal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  <p class="guide"><span class="t">Etrafa bakmak için <b>parmağınızı kaydırın</b>. <b>Kumanda kolu</b> sizi uçurur, oklar yükseltir ve alçaltır.</span><span class="d">Bakmak için <b>sürükleyin</b>. Uçmak için <b>W A S D</b> ya da ok tuşları, yükselmek ve alçalmak için <b>boşluk</b> ve <b>C</b>.</span></p>
+
+  <div class="pied-visite">
+    <div id="vues" role="group" aria-label="Bakış noktaları"></div>
+    <div class="frise">
+      <button type="button" id="prec" aria-label="Önceki dönem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div id="pas"><b></b><input type="range" id="curseur" min="0" max="6" step="1" value="0" aria-label="Dönem"></div>
+      <button type="button" id="suiv" aria-label="Sonraki dönem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div id="ans"></div>
+    </div>
+  </div>
+
+  <p id="alerte" role="status" hidden>Bu dönem yüklenemedi. Biraz sonra tekrar deneyin.</p>
+  <div id="charge"><h1>Çağlar boyunca Mescid-i Nebevî</h1><p>622’den bugüne, üzerinde serbestçe uçun.</p><div id="barre" role="progressbar" aria-label="Yükleniyor"><i></i></div><noscript><p>Bu turun görüntülenmesi için JavaScript gerekir.</p></noscript></div>
+  <div id="panne" hidden><h2>3D görüntülenemiyor</h2><p></p></div>
+</main>
+
+<script src="../../visite/textes.js" defer></script>
+<script src="../../visite/moteur3d.js" defer></script>
+<script src="../../visite/visite.js" defer></script>
+<script src="../../script.js" defer></script>
+</body>
+</html>

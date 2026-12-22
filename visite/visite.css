@@ -1,0 +1,98 @@
+/* ==========================================================================
+   VISITE 3D — l'apparence de la page (le menu vient de style.css)
+   ========================================================================== */
+.page-visite { position: fixed; inset: 0; overflow: hidden; background: var(--nuit); color: var(--ivoire); font: 400 15px/1.5 var(--police-texte); overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; --bas: env(safe-area-inset-bottom, 0px); --haut: env(safe-area-inset-top, 0px); }
+.page-visite button { font-family: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.page-visite b { font-weight: 600; }
+
+/* Menu du site, posé sur l'image */
+.page-visite .entete { padding-top: var(--haut); height: calc(var(--entete) + var(--haut)); }
+.page-visite .entete__in { width: calc(100% - 2 * var(--marge)); }
+.page-visite .entete .logo { opacity: 1; transform: none; pointer-events: auto; }
+.page-visite:not(.menu-ouvert) .entete { background: linear-gradient(rgba(9, 24, 18, .62), rgba(9, 24, 18, 0)); }
+
+/* Image 3D et voiles */
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.voile { position: fixed; left: 0; right: 0; pointer-events: none; }
+.voile--haut { top: 0; height: min(50vh, 400px); background: linear-gradient(rgba(9, 24, 18, .74), rgba(9, 24, 18, .46) 54%, rgba(9, 24, 18, 0)); }
+.voile--bas { bottom: 0; height: 290px; background: linear-gradient(rgba(9, 24, 18, 0), rgba(9, 24, 18, .62) 48%, rgba(9, 24, 18, .92)); }
+
+/* Époque affichée */
+.epoque { position: fixed; top: calc(var(--entete) + var(--haut) + 2px); left: var(--marge); right: var(--marge); pointer-events: none; text-shadow: 0 1px 14px rgba(6, 16, 12, .75); }
+#an { font: 800 clamp(50px, 14.5vw, 76px)/1 var(--police-titre); color: var(--or); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+#titre { font: 800 clamp(18px, 5vw, 25px)/1.2 var(--police-titre); margin-top: 4px; }
+#aire { margin-top: 3px; color: var(--brume); font-weight: 600; }
+.page-visite #plus { pointer-events: auto; margin-top: 8px; height: 40px; padding: 0 16px; border-radius: 20px; background: rgba(18, 59, 47, .82); font-weight: 600; font-size: 14px; }
+.fiche { display: none; margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: rgba(18, 59, 47, .93); max-width: 440px; pointer-events: auto; text-shadow: none; }
+.lire .fiche { display: block; }
+.fiche .s { margin-top: 8px; font-size: 13px; color: var(--brume); }
+.outils { position: fixed; z-index: 2; top: calc(var(--entete) + var(--haut) + 6px); right: var(--marge); display: flex; gap: 8px; }
+.page-visite .outils button { height: 44px; min-width: 44px; padding: 0 14px; border-radius: 22px; background: rgba(18, 59, 47, .82); font-weight: 600; font-size: 14px; }
+.page-visite .outils button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+#emp { position: fixed; left: 0; top: 0; padding: 5px 12px; border-radius: 14px; background: var(--or); color: var(--nuit); font-weight: 600; font-size: 13px; pointer-events: none; white-space: nowrap; }
+
+/* Commandes de vol */
+#joy, .alt { position: fixed; bottom: calc(var(--bas) + 176px); }
+#joy { left: 18px; width: 112px; height: 112px; border-radius: 50%; background: rgba(18, 59, 47, .55); border: 1.5px solid rgba(221, 230, 222, .42); touch-action: none; display: grid; place-items: center; }
+#joy i { width: 50px; height: 50px; border-radius: 50%; background: var(--ivoire); opacity: .92; pointer-events: none; box-shadow: 0 3px 14px rgba(6, 16, 12, .45); }
+.alt { right: 18px; display: grid; gap: 8px; }
+.page-visite .alt button { width: 52px; height: 52px; padding: 0; border-radius: 50%; background: rgba(18, 59, 47, .72); border: 1.5px solid rgba(221, 230, 222, .42); touch-action: none; display: grid; place-items: center; }
+.alt svg, .frise svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.guide { position: fixed; left: 50%; bottom: calc(var(--bas) + 312px); transform: translateX(-50%); width: max-content; max-width: min(88vw, 430px); padding: 12px 18px; border-radius: 18px; background: rgba(18, 59, 47, .92); text-align: center; font-size: 14.5px; line-height: 1.45; transition: opacity .4s; pointer-events: none; opacity: 0; }
+.pret:not(.vu) .guide { opacity: 1; }
+.guide b { color: var(--or); }
+.guide .d { display: none; }
+@media (pointer: fine) { .guide .d { display: inline; } .guide .t { display: none; } }
+
+/* Points de vue et frise des époques */
+.pied-visite { position: fixed; left: 0; right: 0; bottom: 0; padding-bottom: calc(var(--bas) + 12px); max-width: 760px; margin: auto; }
+#vues { display: flex; gap: 8px; overflow-x: auto; padding: 4px 34px 10px 18px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+#vues::-webkit-scrollbar { display: none; }
+.page-visite #vues button { flex: none; height: 44px; padding: 0 17px; border-radius: 22px; background: rgba(244, 240, 230, .94); color: var(--nuit); font-weight: 600; font-size: 14.5px; }
+.frise { display: grid; grid-template-columns: 44px 1fr 44px; gap: 4px; align-items: start; padding: 0 10px; }
+.page-visite .frise > button { height: 44px; padding: 0; display: grid; place-items: center; }
+#pas { --k: 0; position: relative; height: 44px; margin: 0 12px; }
+#pas::before, #pas::after { content: ""; position: absolute; top: 21px; height: 3px; border-radius: 2px; left: 0; right: 0; background: rgba(221, 230, 222, .38); pointer-events: none; }
+#pas::after { right: auto; width: calc(var(--k) * 100%); background: var(--or); transition: width .5s cubic-bezier(.3, .8, .3, 1); }
+#pas b { position: absolute; top: 22.5px; left: calc(var(--k) * 100%); width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--ivoire); border: 5px solid var(--or); transition: left .5s cubic-bezier(.3, .8, .3, 1); pointer-events: none; z-index: 1; }
+.attente #pas b { animation: pulse 1s infinite alternate; }
+@keyframes pulse { to { transform: scale(1.35); opacity: .6; } }
+#curseur { position: absolute; inset: 0 -14px; width: calc(100% + 28px); height: 44px; margin: 0; opacity: 0; cursor: pointer; touch-action: none; }
+#pas:focus-within b { outline: 2px solid var(--ivoire); outline-offset: 3px; }
+#ans { grid-column: 2; display: flex; justify-content: space-between; margin: -4px -9px 0; }
+.page-visite #ans button { width: 42px; height: 32px; padding: 0; font-size: 13px; font-weight: 600; color: var(--brume); font-variant-numeric: tabular-nums; text-align: center; }
+.page-visite #ans button[aria-current="true"] { color: var(--or); }
+
+/* Chargement et messages */
+#charge, #panne { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(120% 90% at 50% 40%, #1C4E3F, #123B2F 52%, #0B2219); }
+#charge { transition: opacity .9s; z-index: 3; }
+.pret #charge { opacity: 0; pointer-events: none; }
+#panne { z-index: 4; }
+#charge h1, #panne h2 { font-size: clamp(25px, 7vw, 38px); line-height: 1.15; max-width: 17ch; text-wrap: balance; }
+#charge p, #panne p { color: var(--brume); max-width: 34ch; }
+#barre { width: 220px; height: 4px; border-radius: 2px; background: rgba(221, 230, 222, .25); overflow: hidden; margin-top: 10px; }
+#barre i { display: block; height: 100%; background: var(--or); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s; }
+#alerte { position: fixed; left: 50%; top: 42%; transform: translateX(-50%); padding: 12px 18px; border-radius: 14px; background: var(--vert); z-index: 2; }
+
+/* Petits écrans : fiche ouverte, les commandes de vol s'effacent et la fiche défile */
+@media (max-height: 860px) and (max-width: 639px) {
+  .lire #joy, .lire .alt, .lire #vues { visibility: hidden; }
+  .lire .fiche { max-height: calc(100vh - 356px - var(--haut) - var(--bas)); max-height: calc(100dvh - 356px - var(--haut) - var(--bas)); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+}
+@media (max-height: 760px) and (min-height: 481px) { .pret:not(.vu) #plus { visibility: hidden; } .guide { bottom: calc(var(--bas) + 296px); font-size: 14px; padding: 9px 14px; } }
+@media (max-width: 360px) { .page-visite #ans button { width: 38px; font-size: 12px; } }
+/* Tablettes et ordinateurs */
+@media (min-width: 640px) and (min-height: 481px) { .pied-visite { max-width: min(760px, calc(100vw - 300px)); } #joy, .alt { bottom: 28px; } #joy { left: var(--marge); } .alt { right: var(--marge); } .guide { bottom: 190px; } }
+@media (min-width: 900px) { .pied-visite { bottom: 8px; } }
+/* Téléphone couché */
+@media (max-height: 480px) {
+  .page-visite { --entete: 52px; }
+  .epoque { display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; align-items: center; } .epoque #aire { display: none; } #an { font-size: 34px; } #titre { grid-row: 2; grid-column: 1 / -1; font-size: 16px; margin: 0; }
+  .page-visite #plus { grid-row: 1; grid-column: 2; justify-self: start; margin: 0; } .fiche { grid-row: 3; grid-column: 1 / -1; max-width: min(640px, calc(100vw - 2 * var(--marge))); margin-top: 6px; }
+  .lire #joy, .lire .alt, .lire #vues { visibility: hidden; }
+  .lire .fiche { max-height: calc(100vh - 214px - var(--haut) - var(--bas)); max-height: calc(100dvh - 214px - var(--haut) - var(--bas)); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+  #joy { width: 96px; height: 96px; } #joy, .alt { bottom: calc(var(--bas) + 18px); }
+  .pied-visite { max-width: calc(100vw - 264px); padding-bottom: calc(var(--bas) + 2px); } #vues { padding: 4px 30px 2px 4px; } .frise { padding: 0; }
+  .voile--bas { height: 190px; } .guide { bottom: calc(var(--bas) + 132px); }
+}
+@media (prefers-reduced-motion: reduce) { .page-visite *, .page-visite *::before, .page-visite *::after { animation: none !important; transition: none !important; } }
