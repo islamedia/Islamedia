@@ -64,6 +64,8 @@
 #ans { grid-column: 2; display: flex; justify-content: space-between; margin: -4px -9px 0; }
 .page-visite #ans button { width: 42px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--brume); font-variant-numeric: tabular-nums; text-align: center; }
 .page-visite #ans button[aria-current="true"] { color: var(--or); }
+/* aux deux bouts, un repère en toutes lettres (« Abraham », « Bugün ») déborde vers l'extérieur, pas sur la date voisine */
+@media (max-width: 639px) { .page-visite #ans button.long { justify-content: flex-end; padding-right: 2px; } .page-visite #ans button.long:last-child { justify-content: flex-start; padding: 0 0 0 8px; } }
 
 /* Chargement et messages */
 #charge, #panne { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(120% 90% at 50% 40%, #1C4E3F, #123B2F 52%, #0B2219); }
