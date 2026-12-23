@@ -10,7 +10,7 @@
   var NB = 10, DUREE = 20, CLE = "islamedia-quiz", reduit = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var T = TR ? {
     niveau: "Seviyeni seç", mix: "Karışık", mixd: "Kolaydan zora", n1: "Kolay", n2: "Orta", n3: "Zor", d1: "Başlangıç için", d2: "Biraz daha ileri", d3: "Meraklılar için",
-    chrono: "Soru başına 20 saniye", go: "Başla", vues: function (v, n) { return v ? n + " sorudan " + v + " tanesini gördün" : n + " soru seni bekliyor"; },
+    chrono: "Soru başına 20 saniye", go: "Başla", vues: function (v) { return v ? "Şimdiye kadar " + v + " soru gördün" : ""; },
     vf: ["Doğru", "Yanlış"], q: function (i) { return "Soru " + i + " / " + NB; }, etoiles: function (n) { return "Zorluk: 3 üzerinden " + n; },
     oui: "Doğru cevap!", non: "Olmadı, bir dahaki sefere!", temps: "Süre doldu!", bonne: function (r) { return "Doğru cevap: " + r + "."; }, ta: "Cevabın", suiv: "Sonraki soru", fin: "Sonucumu gör",
     themes: { piliers: "İslam’ın şartları", coran: "Kur’an", prophetes: "Peygamberler", histoire: "Tarih", mots: "Kavramlar", foi: "İnanç" },
@@ -18,7 +18,7 @@
     msg: function (s) { return "Islamedia bilgi testinde " + NB + " üzerinden " + s + " yaptım. Sen kaç yaparsın?"; }, revoir: "Tekrar bakılacaklar", rest: "saniye kaldı", score: function (s) { return NB + " üzerinden " + s; }, reste: "Kalan süre"
   } : {
     niveau: "Choisis ton niveau", mix: "Mélange", mixd: "De plus en plus dur", n1: "Facile", n2: "Moyen", n3: "Difficile", d1: "Pour découvrir", d2: "Pour aller plus loin", d3: "Pour les curieux",
-    chrono: "20 secondes par question", go: "Commencer", vues: function (v, n) { return v ? "Tu as déjà vu " + v + " question" + (v > 1 ? "s" : "") + " sur " + n : n + " questions t’attendent"; },
+    chrono: "20 secondes par question", go: "Commencer", vues: function (v) { return v ? "Tu as déjà vu " + v + " question" + (v > 1 ? "s" : "") : ""; },
     vf: ["Vrai", "Faux"], q: function (i) { return "Question " + i + " sur " + NB; }, etoiles: function (n) { return "Difficulté : " + n + " sur 3"; },
     oui: "Bonne réponse !", non: "Pas cette fois.", temps: "Temps écoulé !", bonne: function (r) { return "La bonne réponse : " + r + "."; }, ta: "Ta réponse", suiv: "Question suivante", fin: "Voir mon score",
     themes: { piliers: "Les piliers", coran: "Le Coran", prophetes: "Les prophètes", histoire: "L’histoire", mots: "Les mots", foi: "La foi" },
@@ -67,7 +67,7 @@
       '<fieldset class="q-niveaux"><legend class="sr-only">' + T.niveau + "</legend>" + niv.map(function (x) {
         return '<label class="q-niveau"><input type="radio" name="niveau" value="' + x[0] + '"' + (M.niveau === x[0] ? " checked" : "") + '><span class="q-etoiles" aria-hidden="true">' + (x[3] ? Array(x[3] + 1).join(svgE()) : [".7em", ".9em", "1.12em"].map(function (z) { return svgE().replace("<svg", "<svg style=\"font-size:" + z + "\""); }).join("")) + "</span><b>" + x[1] + "</b><small>" + x[2] + "</small></label>"; }).join("") + "</fieldset>" +
       '<label class="q-chrono-choix"><input type="checkbox" role="switch"' + (M.chrono ? " checked" : "") + "><span>" + T.chrono + "</span></label>" +
-      '<p class="q-lancer"><button class="btn btn--or" type="button">' + T.go + '</button></p><p class="q-vues">' + T.vues(M.total.length, Q.length) + "</p>", "q-accueil");
+      '<p class="q-lancer"><button class="btn btn--or" type="button">' + T.go + '</button></p><p class="q-vues">' + T.vues(M.total.length) + "</p>", "q-accueil");
     racine.querySelectorAll('[name="niveau"]').forEach(function (r) { r.onchange = function () { M.niveau = r.value; garde(); }; });
     racine.querySelector('[role="switch"]').onchange = function () { M.chrono = this.checked; garde(); };
     racine.querySelector(".btn").onclick = lance;
@@ -120,7 +120,7 @@
       '<div class="q-boutons"><button class="btn btn--or" type="button" data-r>' + T.rejouer + '</button><button class="btn btn--clair" type="button" data-p>' + T.partager + '</button></div><button class="q-lien" type="button">' + T.changer + "</button>" +
       document.getElementById("quiz-verset").innerHTML +
       (rate.length ? '<section class="q-revoir"><h3>' + T.revoir + "</h3><ul>" + rate.map(function (n) { return "<li><p>" + net(n.q.q) + "</p><p><b>" + net(n.bonne) + "</b></p>" + ref(n.q) + "</li>"; }).join("") + "</ul></section>" : "") +
-      '<p class="q-vues">' + T.vues(M.total.length, Q.length) + "</p>", "q-fin");
+      '<p class="q-vues">' + T.vues(M.total.length) + "</p>", "q-fin");
     haut(); racine.querySelector("h2").focus({ preventScroll: true });
     racine.querySelector("[data-r]").onclick = lance; racine.querySelector(".q-lien").onclick = function () { accueil(true); };
     racine.querySelector("[data-p]").onclick = function () {

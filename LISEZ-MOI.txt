@@ -290,7 +290,7 @@ laisser, ils ne gênent pas.
    le site les mélange à l'affichage.
  • Une question ajoutée en français doit l'être aussi en turc, avec le même
    numéro (id). Vérifie toujours sa source avant de la publier. Le nombre
-   « 121 » est écrit dans les deux pages du quiz et sur les deux accueils.
+   total de questions n'est affiché nulle part sur le site.
  • quiz.js (le jeu) et quiz.css (l'apparence) servent aux deux langues.
- • Le menu : « Verset du jour », « Nos séries » et « Notre méthode » n'y
-   sont plus depuis le 23/12/2026. Ces parties restent sur l'accueil.
+ • Le menu : « Verset du jour », « Nos séries », « Notre méthode » et
+   « Bientôt » n'y sont plus depuis le 23/12/2026. Ces parties restent sur l'accueil.
