@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İslam bilgi testi: bilgini sına · Islamedia.fr</title>
+<meta name="description" content="İslam üzerine ücretsiz bilgi testi: Kur’an, peygamberler, tarih ve günlük kavramlar hakkında 121 soru. Üç seviye, her oyunda farklı sorular ve her cevabın kaynağı.">
+<meta name="theme-color" content="#17241E">
+<link rel="canonical" href="https://islamedia.fr/tr/bilgi-testi/">
+<link rel="alternate" hreflang="fr" href="https://islamedia.fr/quiz/">
+<link rel="alternate" hreflang="tr" href="https://islamedia.fr/tr/bilgi-testi/">
+<link rel="alternate" hreflang="x-default" href="https://islamedia.fr/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Islamedia.fr">
+<meta property="og:url" content="https://islamedia.fr/tr/bilgi-testi/">
+<meta property="og:title" content="İslam bilgi testi: bilgini sına · Islamedia.fr">
+<meta property="og:description" content="İslam üzerine ücretsiz bilgi testi: Kur’an, peygamberler, tarih ve günlük kavramlar hakkında 121 soru. Üç seviye, her oyunda farklı sorular ve her cevabın kaynağı.">
+<meta property="og:image" content="https://islamedia.fr/images/apercu-bilgi-testi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="preload" href="../../polices/scheherazade-new.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../quiz/quiz.css">
+<script>
+  (function () {
+    var d = document.documentElement, t = null, r = null;
+    d.classList.add("js");
+    try { t = localStorage.getItem("islamedia-theme"); r = JSON.parse(localStorage.getItem("islamedia-coran") || "null"); } catch (e) {}
+    if (t !== "clair" && t !== "sombre") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "sombre" : "clair";
+    d.setAttribute("data-theme", t);
+    if (r) { if (r.ar === false && r[d.lang === "tr" ? "tr" : "fr"] === false) r.ar = true;
+             ["ar", "fr", "tr"].forEach(function (l) { if (r[l] === false) d.classList.add("sans-" + l); });
+             if (typeof r.taille === "number") d.style.setProperty("--taille-ar", r.taille); }
+  })();
+</script>
+</head>
+<body class="page-quiz">
+<a class="saut" href="#contenu">İçeriğe geç</a>
+<header class="entete est-defile entete--fixe">
+  <div class="entete__in">
+    <a class="logo" href="../" aria-label="Islamedia.fr, ana sayfa"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
+    <nav class="menu" id="menu" aria-label="Ana menü">
+      <a href="../kuran/">Kur’an</a>
+      <a href="../namaz-vakitleri/">Namaz vakitleri</a>
+      <a href="../sanal-tur/">Sanal tur</a>
+      <a href="./" aria-current="page">Bilgi testi</a>
+      <a href="../#bientot">Yakında</a>
+      <a href="../#contact">İletişim</a>
+    </nav>
+    <div class="entete__actions">
+      <a class="icone-btn lien-langue" href="../../quiz/" hreflang="fr" lang="fr" title="Français" data-lien-langue><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a>
+      <button class="icone-btn" type="button" data-theme-bascule aria-label="Koyu moda geç" aria-pressed="false">
+        <svg class="ico-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/></svg>
+        <svg class="ico-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+      <button class="icone-btn burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <section class="quiz">
+    <span class="quiz__motif" aria-hidden="true"></span>
+    <div class="quiz__scene" id="quiz-scene">
+      <div class="q-accueil" id="quiz-titre">
+        <p class="surtitre">Bilgi testi</p>
+        <h1>Bilgini <em>sına</em></h1>
+        <p class="q-intro">121 soru arasından seçilen 10 soru. Her oyun farklı, her cevabın kaynağı var.</p>
+        <noscript><p class="q-intro">Bu testin görüntülenmesi için JavaScript gerekir.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <template id="quiz-verset"><div class="q-verset"><p lang="ar" dir="rtl">رَّبِّ زِدْنِى عِلْمًا</p><p>“Rabbim! ilmimi artır”</p><p class="q-ref"><a href="../kuran/20/#v114">Kur’an 20:114’ten · Diyanet meali</a></p></div></template>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div>
+        <a class="logo" href="../"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
+        <p class="pied__slogan">İslam’ı kaynaklarıyla anlamak.</p>
+        <p class="pied__reseaux" data-si-reseau hidden><span>Bizi takip edin:</span><a data-lien="instagram" hidden>Instagram</a><a data-lien="tiktok" hidden>TikTok</a><a data-lien="youtube" hidden>YouTube</a></p>
+      </div>
+      <nav aria-label="Alt bilgi bağlantıları">
+        <a href="../kuran/">Kur’an</a>
+        <a href="../namaz-vakitleri/">Namaz vakitleri</a>
+        <a href="../sanal-tur/">3D sanal tur</a>
+        <a href="./" aria-current="page">Bilgi testi</a>
+        <a href="../#methode">Yöntemimiz</a>
+        <a href="../yasal-bilgiler.html">Yasal bilgiler</a>
+        <a href="../../quiz/" hreflang="fr" lang="fr" data-lien-langue>Français</a>
+      </nav>
+    </div>
+    <p class="pied__sources">© <span data-annee>2026</span> Islamedia.fr · Bilgi testi: cevaplar Kur’an’dan ve Buhârî ile Müslim’in hadis kitaplarından doğrulanmıştır.</p>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<script src="sorular.js" defer></script>
+<script src="../../quiz/quiz.js" defer></script>
+<script src="../../script.js" defer></script>
+</body>
+</html>

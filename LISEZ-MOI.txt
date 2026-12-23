@@ -274,3 +274,23 @@ laisser, ils ne gênent pas.
    le dépôt GitHub. C'est lui la version à jour du site. Si le site est un
    jour refabriqué à partir d'un ancien ZIP, repars toujours du dépôt, sinon
    l'onglet disparaît.
+
+
+10. QUIZ « TESTE TON SAVOIR » (quiz/ et tr/bilgi-testi/)
+--------------------------------------------------------
+ • En ligne depuis le 23/12/2026 : islamedia.fr/quiz et
+   islamedia.fr/tr/bilgi-testi. 121 questions, trois niveaux, 10 questions
+   par partie (« Mélange » : 3 faciles, 4 moyennes, 3 difficiles).
+ • À chaque partie, le site tire d'abord des questions que la personne n'a
+   pas encore vues. Quand un niveau est épuisé, il recommence. Cette mémoire
+   reste dans le navigateur de la personne : rien n'est envoyé.
+ • Toutes les questions sont dans quiz/questions.js (français) et
+   tr/bilgi-testi/sorular.js (turc), avec le mode d'emploi en haut du
+   premier fichier. LA BONNE RÉPONSE EST TOUJOURS LA PREMIÈRE de la liste :
+   le site les mélange à l'affichage.
+ • Une question ajoutée en français doit l'être aussi en turc, avec le même
+   numéro (id). Vérifie toujours sa source avant de la publier. Le nombre
+   « 121 » est écrit dans les deux pages du quiz et sur les deux accueils.
+ • quiz.js (le jeu) et quiz.css (l'apparence) servent aux deux langues.
+ • Le menu : « Verset du jour », « Nos séries » et « Notre méthode » n'y
+   sont plus depuis le 23/12/2026. Ces parties restent sur l'accueil.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz sur l’islam : teste ton savoir · Islamedia.fr</title>
+<meta name="description" content="Un quiz gratuit sur l’islam : 121 questions sur le Coran, les prophètes, l’histoire et les mots du quotidien. Trois niveaux, des questions différentes à chaque partie, et la source de chaque réponse.">
+<meta name="theme-color" content="#17241E">
+<link rel="canonical" href="https://islamedia.fr/quiz/">
+<link rel="alternate" hreflang="fr" href="https://islamedia.fr/quiz/">
+<link rel="alternate" hreflang="tr" href="https://islamedia.fr/tr/bilgi-testi/">
+<link rel="alternate" hreflang="x-default" href="https://islamedia.fr/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Islamedia.fr">
+<meta property="og:url" content="https://islamedia.fr/quiz/">
+<meta property="og:title" content="Quiz sur l’islam : teste ton savoir · Islamedia.fr">
+<meta property="og:description" content="Un quiz gratuit sur l’islam : 121 questions sur le Coran, les prophètes, l’histoire et les mots du quotidien. Trois niveaux, des questions différentes à chaque partie, et la source de chaque réponse.">
+<meta property="og:image" content="https://islamedia.fr/images/apercu-quiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preload" href="../polices/scheherazade-new.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="quiz.css">
+<script>
+  (function () {
+    var d = document.documentElement, t = null, r = null;
+    d.classList.add("js");
+    try { t = localStorage.getItem("islamedia-theme"); r = JSON.parse(localStorage.getItem("islamedia-coran") || "null"); } catch (e) {}
+    if (t !== "clair" && t !== "sombre") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "sombre" : "clair";
+    d.setAttribute("data-theme", t);
+    if (r) { if (r.ar === false && r[d.lang === "tr" ? "tr" : "fr"] === false) r.ar = true;
+             ["ar", "fr", "tr"].forEach(function (l) { if (r[l] === false) d.classList.add("sans-" + l); });
+             if (typeof r.taille === "number") d.style.setProperty("--taille-ar", r.taille); }
+  })();
+</script>
+</head>
+<body class="page-quiz">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete est-defile entete--fixe">
+  <div class="entete__in">
+    <a class="logo" href="../" aria-label="Islamedia.fr, accueil"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="../coran/">Le Coran</a>
+      <a href="../horaires/">Horaires</a>
+      <a href="../visite/">Visite 3D</a>
+      <a href="./" aria-current="page">Quiz</a>
+      <a href="../#bientot">Bientôt</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="entete__actions">
+      <a class="icone-btn lien-langue" href="../tr/bilgi-testi/" hreflang="tr" lang="tr" title="Türkçe" data-lien-langue><span aria-hidden="true">TR</span><span class="sr-only">Türkçe</span></a>
+      <button class="icone-btn" type="button" data-theme-bascule aria-label="Passer en mode sombre" aria-pressed="false">
+        <svg class="ico-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/></svg>
+        <svg class="ico-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+      <button class="icone-btn burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <section class="quiz">
+    <span class="quiz__motif" aria-hidden="true"></span>
+    <div class="quiz__scene" id="quiz-scene">
+      <div class="q-accueil" id="quiz-titre">
+        <p class="surtitre">Quiz</p>
+        <h1>Teste ton <em>savoir</em></h1>
+        <p class="q-intro">10 questions tirées au sort parmi 121. Chaque partie est différente, et chaque réponse a sa source.</p>
+        <noscript><p class="q-intro">Le quiz a besoin de JavaScript pour s’afficher.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <template id="quiz-verset"><div class="q-verset"><p lang="ar" dir="rtl">رَّبِّ زِدْنِى عِلْمًا</p><p>« Ô mon Seigneur, accroît mes connaissances ! »</p><p class="q-ref"><a href="../coran/20/#v114">Coran 20:114, extrait · trad. M. Hamidullah</a></p></div></template>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div>
+        <a class="logo" href="../"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
+        <p class="pied__slogan">Comprendre l’islam, sources à l’appui.</p>
+        <p class="pied__reseaux" data-si-reseau hidden><span>Suivez-nous :</span><a data-lien="instagram" hidden>Instagram</a><a data-lien="tiktok" hidden>TikTok</a><a data-lien="youtube" hidden>YouTube</a></p>
+      </div>
+      <nav aria-label="Liens du pied de page">
+        <a href="../coran/">Le Coran</a>
+        <a href="../horaires/">Horaires de prière</a>
+        <a href="../visite/">Visite 3D</a>
+        <a href="./" aria-current="page">Quiz</a>
+        <a href="../#series">Nos séries</a>
+        <a href="../#methode">Notre méthode</a>
+        <a href="../mentions-legales.html">Mentions légales</a>
+        <a href="../tr/bilgi-testi/" hreflang="tr" lang="tr" data-lien-langue>Türkçe</a>
+      </nav>
+    </div>
+    <p class="pied__sources">© <span data-annee>2026</span> Islamedia.fr · Quiz : réponses vérifiées dans le Coran (traduction du sens : Muhammad Hamidullah) et dans les recueils d’al-Bukhârî et de Muslim.</p>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<script src="questions.js" defer></script>
+<script src="quiz.js" defer></script>
+<script src="../script.js" defer></script>
+</body>
+</html>
