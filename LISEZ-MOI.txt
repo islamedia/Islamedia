@@ -294,3 +294,11 @@ laisser, ils ne gênent pas.
  • quiz.js (le jeu) et quiz.css (l'apparence) servent aux deux langues.
  • Le menu : « Verset du jour », « Nos séries », « Notre méthode » et
    « Bientôt » n'y sont plus depuis le 23/12/2026. Ces parties restent sur l'accueil.
+
+RÉFÉRENCEMENT (Google)
+----------------------
+ • Titres, descriptions, fil d'Ariane (données structurées) et sitemap.xml
+   sont en place (26/12/2026). Adresse à donner à Google Search Console :
+   https://islamedia.fr/sitemap.xml
+ • Chaque année : mettre à jour l'année et les dates du Ramadan dans le titre,
+   la description et le paragraphe de la page des horaires (FR et TR).

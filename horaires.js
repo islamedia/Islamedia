@@ -654,6 +654,10 @@
     function afficherMessage(t) { if (message) { message.textContent = t || ""; message.hidden = !t; } }
 
     function majTitre() {
+      /* Sans ville choisie, le titre général reste (Google ne doit pas croire que la page ne parle que de Paris). */
+      var choisie = null;
+      try { choisie = localStorage.getItem("islamedia-horaires"); } catch (e) {}
+      if (!choisie) return;
       var texte = T.titre(reglages.ville), titre = un("[data-h-titre]");
       if (titre) titre.textContent = texte;
       document.title = texte + " · Islamedia.fr";
