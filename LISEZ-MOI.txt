@@ -306,3 +306,8 @@ RÉFÉRENCEMENT (Google)
    vérifier que le site est à toi.
  • Chaque année : mettre à jour l'année et les dates du Ramadan dans le titre,
    la description et le paragraphe de la page des horaires (FR et TR).
+ • Pages par ville (horaires/lyon/, tr/namaz-vakitleri/lyon/…) : 30 villes,
+   fabriquées par outils/pages_villes.py. Ne les modifie pas à la main.
+   Quand les dates du Ramadan sont confirmées, change les dates en haut de
+   ce fichier (et CONFIRME = True), puis relance-le ou demande à Claude.
+   Pour ajouter une ville, ajoute son nom à la liste VILLES.

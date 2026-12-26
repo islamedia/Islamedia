@@ -763,6 +763,16 @@ main.visites { padding-top: var(--entete); }
 .h-tableau td:nth-child(3) { color: var(--texte-doux); }
 .h-legende { margin-top: 10px; font-size: .86rem; color: var(--texte-doux); }
 
+/* Pages par ville */
+.h-ville-bloc { margin-top: clamp(38px, 6vw, 64px); }
+.h-ville-bloc h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); }
+.h-ville-bloc > p { max-width: 70ch; margin: 10px 0 16px; color: var(--texte-doux); text-wrap: pretty; }
+.h-tableau .h-date { color: var(--texte-doux); font-weight: 400; font-size: .86em; }
+.h-tableau .h-fort { font-weight: 700; color: var(--texte); }
+.h-villes { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.h-villes a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; color: var(--texte); background: var(--carte); box-shadow: inset 0 0 0 1px var(--bord); }
+.h-villes a:hover, .h-villes a:focus-visible { box-shadow: inset 0 0 0 1.5px var(--or); }
+
 /* Encart « Ramadan » : visible 40 jours avant et pendant le mois (horaires.js) */
 .h-ramadan { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 16px 28px; margin: clamp(18px, 3vw, 28px) 0 18px; padding: clamp(20px, 3vw, 28px); border-radius: var(--rayon);
@@ -840,6 +850,10 @@ main.visites { padding-top: var(--entete); }
   .h-tableau thead th { font-size: .6rem; letter-spacing: .02em; }
   .h-tableau tbody th { padding-left: 8px; }
   .h-tableau .jour-sem { display: none; }
+  .h-tableau--large th, .h-tableau--large td { padding-inline: 2px; font-size: .84rem; }
+  .h-tableau--large thead th { letter-spacing: 0; font-size: .58rem; }
+  .h-tableau--large tbody th { padding-left: 8px; line-height: 1.25; }
+  .h-tableau--large .h-date { display: block; }
   .h-priere { gap: 10px; padding: 10px 8px; }
   .h-priere__heure { font-size: 1.22rem; }
   .h-mois__actions { margin-left: 0; width: 100%; }

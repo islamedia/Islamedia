@@ -260,6 +260,12 @@
   };
   function methode(cle) { return TR ? METHODES_TR[cle] : METHODES[cle]; }
 
+  /* « au Havre », « près du Mans », « aux Ulis » : l'article des noms de ville se contracte */
+  function contracter(mot, nom, avant) {
+    var m = /^(Le|Les) (.+)$/.exec(nom), r = mot + " " + nom;
+    if (m) r = (mot === "à" ? (m[1] === "Le" ? "au" : "aux") : (m[1] === "Le" ? "du" : "des")) + " " + m[2];
+    return (avant || "") + r;
+  }
   var T = TR ? {
     commun: "Öğle: güneşin en yüksek noktadan geçişinden 1 dakika sonra. Güneşin ufkun yeterince altına inmediği yaz günlerinde imsak ve yatsı, Dünya İslam Birliği’nin tavsiye ettiği gibi 45° enlemine oranlanarak tahmin edilir: bu vakitler yıldız işaretiyle gösterilir.",
     hanafite: " İkindi (asr-ı sânî): bir cismin gölgesi, öğle vaktindeki gölgesine ek olarak boyunun iki katı olduğunda (Hanefî görüşü).",
@@ -278,8 +284,8 @@
     commun: "Dhuhr : 1 minute après le passage du soleil au plus haut. Les jours d’été où le soleil ne descend pas assez bas sous l’horizon, fajr et isha sont estimés par proportion avec la latitude 45°, comme le recommande la Ligue islamique mondiale : ces horaires sont marqués d’un astérisque.",
     hanafite: " Asr : quand l’ombre d’un objet vaut deux fois sa longueur, plus l’ombre de midi (école hanafite).",
     position: "Ma position",
-    pres: function (n) { return "Près de " + n; },
-    titre: function (v) { return "Horaires de prière " + (v.position ? "à votre position" : v.pres ? "près de " + v.nom : "à " + v.nom); },
+    pres: function (n) { return contracter("de", n, "Près "); },
+    titre: function (v) { return "Horaires de prière " + (v.position ? "à votre position" : v.pres ? contracter("de", v.nom, "près ") : contracter("à", v.nom)); },
     prochaine: function (nom, demain, duree) { return nom + (demain ? " demain" : "") + " dans " + duree; },
     duree: function (h, mn) { return h ? h + " h " + String(mn).padStart(2, "0") : mn + " min"; },
     aucune: "Aucune ville trouvée. Essayez « Me localiser ».",
@@ -355,7 +361,7 @@
     },
     titreRamadan: function (lieu, an) {
       var r = "Ramadan" + (an ? " " + an : "");
-      return lieu.position ? r : lieu.pres ? r + " près de " + lieu.nom : r + " à " + lieu.nom;
+      return lieu.position ? r : lieu.pres ? r + contracter("de", lieu.nom, " près ") : r + " " + contracter("à", lieu.nom);
     },
     datesRamadan: function (d1, d2) { return "Du " + d1 + " au " + d2; },
     jourLong: { weekday: "long", day: "numeric", month: "long" }, aidLong: { weekday: "long", day: "numeric", month: "long", year: "numeric" },
@@ -643,7 +649,11 @@
   /* Page « Horaires de prière » */
   function page(zone) {
     var base = zone.getAttribute("data-racine") || "../";
-    var reglages = lire();
+    var reglages = lire(), enregistree = reglages.ville, villePage = null;
+    /* Pages par ville (horaires/lyon/…) : la ville vient de la page ; celle que le visiteur a enregistrée n'est pas remplacée. */
+    try { villePage = JSON.parse(zone.getAttribute("data-ville") || "null"); } catch (e) {}
+    if (villePage) reglages.ville = villePage;
+    function enregistrer() { ecrire(villePage ? { ville: enregistree, methode: reglages.methode, asr: reglages.asr } : reglages); }
     var mois = null;
     var selMethode = un("[data-h-methode]", zone), selAsr = un("[data-h-asr]", zone);
     var champ = un("[data-h-recherche]", zone), liste = un("[data-h-resultats]", zone);
@@ -654,6 +664,7 @@
     function afficherMessage(t) { if (message) { message.textContent = t || ""; message.hidden = !t; } }
 
     function majTitre() {
+      if (villePage) return;
       /* Sans ville choisie, le titre général reste (Google ne doit pas croire que la page ne parle que de Paris). */
       var choisie = null;
       try { choisie = localStorage.getItem("islamedia-horaires"); } catch (e) {}
@@ -697,7 +708,7 @@
     function majRamadan() {
       if (!carteRamadan) return;
       var auj = jourNum(aujourdhui(reglages.ville.tz)), ram = ramadanAutour(auj);
-      var voir = !!ram && (dansFenetre(ram, auj) || chevaucheMois(ram, mois));
+      var voir = !!ram && (!!villePage || dansFenetre(ram, auj) || chevaucheMois(ram, mois));
       carteRamadan.hidden = !voir;
       if (!voir) return;
       un("[data-h-ramadan-titre]", carteRamadan).textContent = F.carteTitre(ram.annee);
@@ -716,6 +727,7 @@
       reglages.ville = { nom: v.nom, dep: v.dep || "", region: v.region || "", lat: v.lat, lon: v.lon, tz: v.tz };
       if (v.pres) reglages.ville.pres = true;
       if (v.position) reglages.ville.position = true;
+      if (villePage) { villePage = null; ecrire(reglages); window.location.href = zone.getAttribute("data-generale") || "../"; return; }
       ecrire(reglages); mois = null; tout(); fermer();
       if (champ) { champ.value = ""; champ.blur(); }
     }
@@ -792,8 +804,8 @@
       });
     }
 
-    if (selMethode) selMethode.addEventListener("change", function () { reglages.methode = METHODES[selMethode.value] ? selMethode.value : "diyanet"; ecrire(reglages); tout(); });
-    if (selAsr) selAsr.addEventListener("change", function () { reglages.asr = selAsr.value === "hanafite" ? "hanafite" : "standard"; ecrire(reglages); tout(); });
+    if (selMethode) selMethode.addEventListener("change", function () { reglages.methode = METHODES[selMethode.value] ? selMethode.value : "diyanet"; enregistrer(); tout(); });
+    if (selAsr) selAsr.addEventListener("change", function () { reglages.asr = selAsr.value === "hanafite" ? "hanafite" : "standard"; enregistrer(); tout(); });
     tous("[data-h-mois]", zone).forEach(function (b) {
       b.addEventListener("click", function () {
         var n = +b.getAttribute("data-h-mois");
