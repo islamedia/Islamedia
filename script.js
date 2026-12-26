@@ -333,6 +333,17 @@ const REGLAGES = {
     });
   }
 
+  /* Choix de la langue : le globe ouvre et ferme la liste (clic ailleurs ou Échap pour fermer) */
+  tous("[data-langue]").forEach(function (zone) {
+    var bouton = zone.querySelector("[data-langue-bouton]"), menu = zone.querySelector("[data-langue-menu]");
+    if (!bouton || !menu) return;
+    function ouvrir(oui) { menu.hidden = !oui; bouton.setAttribute("aria-expanded", oui ? "true" : "false"); }
+    bouton.addEventListener("click", function () { ouvrir(menu.hidden); });
+    document.addEventListener("click", function (ev) { if (!zone.contains(ev.target)) ouvrir(false); });
+    zone.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !menu.hidden) { ouvrir(false); bouton.focus(); } });
+    zone.addEventListener("focusout", function (ev) { if (ev.relatedTarget && !zone.contains(ev.relatedTarget)) ouvrir(false); });
+  });
+
   /* Bouton de langue : garder le verset (#v13) ou la page du Mushaf (#42) en changeant de langue */
   tous("[data-lien-langue]").forEach(function (a) {
     a.addEventListener("click", function () {

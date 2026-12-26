@@ -202,9 +202,9 @@ laisser, ils ne gênent pas.
 
 7. VERSION TURQUE (tr/)
 -----------------------
- • Chaque page existe en français et en turc. Le bouton « TR » (ou « FR »),
-   en haut de chaque page, ouvre la même page dans l'autre langue, au même
-   verset sur les pages du Coran.
+ • Chaque page existe en français et en turc. Le petit globe, en haut de
+   chaque page, ouvre la liste des langues : la langue actuelle est cochée,
+   l'autre ouvre la même page, au même verset ou à la même page du Coran.
  • Les pages turques sont fabriquées à partir des pages françaises : si tu
    modifies un texte français de l'accueil ou des mentions légales, demande
    aussi sa traduction, sinon la fabrication du site s'arrête (c'est voulu :

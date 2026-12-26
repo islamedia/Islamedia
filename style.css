@@ -162,8 +162,14 @@ h1, h2, h3 { margin: 0; font-family: var(--police-titre); font-weight: 800; line
 [data-theme="sombre"] .ico-lune { opacity: 0; transform: rotate(90deg) scale(.4); }
 [data-theme="sombre"] .ico-soleil { opacity: 1; transform: none; }
 /* Bouton de langue (FR / TR) */
-.lien-langue { font: 700 .8rem/1 var(--police-texte); letter-spacing: .06em; text-decoration: none; box-shadow: inset 0 0 0 1.5px rgba(197, 161, 91, .6); }
-.lien-langue:hover { box-shadow: inset 0 0 0 1.5px var(--or); }
+/* Choix de la langue : un globe ouvre la liste, la langue actuelle est cochée */
+.langue { position: relative; }
+.langue__menu { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; min-width: 172px; margin: 0; padding: 6px; list-style: none;
+  border-radius: 16px; background: var(--carte); color: var(--texte); box-shadow: 0 0 0 1px var(--bord), var(--ombre); }
+.langue__choix { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 11px; font: 600 .98rem/1.2 var(--police-texte); color: inherit; text-decoration: none; }
+a.langue__choix:hover, a.langue__choix:focus-visible { background: rgba(197, 161, 91, .18); }
+.langue__coche, .langue__vide { flex: none; width: 18px; height: 18px; }
+.langue__coche { fill: none; stroke: var(--or-texte); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .burger { display: none; }
 .burger span { grid-area: 1 / 1; width: 20px; height: 1.8px; border-radius: 2px; background: currentColor; transition: transform .35s var(--doux); }
 .burger span:first-child { transform: translateY(-4px); }
