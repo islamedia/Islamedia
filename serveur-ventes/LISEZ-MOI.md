@@ -1,4 +1,4 @@
-# Vente et livraison automatique des ebooks
+# Vente et livraison automatique des livrets PDF
 
 Bouton « Acheter » du site → page de paiement Stripe → page de téléchargement et e-mail avec un lien valable 7 jours.
 Ce dossier ne contient aucun mot de passe. **Ne mets jamais un PDF ni une clé secrète dans ce dépôt : il est public.**
@@ -20,7 +20,7 @@ Ce dossier ne contient aucun mot de passe. **Ne mets jamais un PDF ni une clé s
 
 Bouton du site : `https://ADRESSE.workers.dev/acheter?p=livret` (`&l=tr` pour le turc).
 
-## Ajouter un ebook
+## Ajouter un livret
 Déposer le PDF dans R2, créer le produit dans Stripe (étape 4), puis le bouton sur le site. Pack : `fichier` = `livret.pdf,planner.pdf`.
 
 ## Un client n'a pas reçu son lien

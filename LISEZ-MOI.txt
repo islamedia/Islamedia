@@ -312,8 +312,8 @@ RÉFÉRENCEMENT (Google)
    ce fichier (et CONFIRME = True), puis relance-le ou demande à Claude.
    Pour ajouter une ville, ajoute son nom à la liste VILLES.
 
-VENTE DES EBOOKS
-----------------
+VENTE DES LIVRETS PDF
+---------------------
  • Le programme de vente (Stripe) et sa notice sont dans serveur-ventes/.
    Il tourne chez Cloudflare, pas ici. Ne mets jamais un PDF payant ni une
    clé secrète dans ce dépôt : tout le monde peut le lire.

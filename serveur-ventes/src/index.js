@@ -1,4 +1,4 @@
-/* Livraison des ebooks après un paiement Stripe.
+/* Livraison des livrets PDF après un paiement Stripe.
    /acheter      ouvre la page de paiement Stripe (?p=livret : « clé de recherche » du prix dans Stripe ; &l=tr pour le turc)
    /merci        page affichée juste après le paiement (vérifie le paiement auprès de Stripe)
    /webhook      Stripe prévient d'un paiement : envoi de l'e-mail avec le lien
@@ -11,10 +11,10 @@ const TXT = {
     delai: (d) => `Le lien fonctionne jusqu’au ${d}. Enregistrez le fichier sur votre appareil.`,
     mail: "Nous vous envoyons aussi ce lien par e-mail. Pensez à regarder dans les indésirables.",
     aide: "Un problème ? Écrivez-nous :", retour: "Retour au site", sujet: "Votre commande Islamedia",
-    bonjour: "Assalamou aleykoum,", renonciation: "Vous avez demandé à recevoir l’ebook immédiatement et reconnu perdre votre droit de rétractation dès le début du téléchargement.",
-    usage: "Usage personnel et familial : merci de ne pas partager ni revendre le fichier.", total: "Total payé", cgv: "Conditions générales de vente",
-    case: (u) => `J’accepte les [conditions générales de vente](${u}). Je demande à recevoir l’ebook immédiatement et je reconnais perdre mon droit de rétractation dès le début du téléchargement.`,
-    indispo: "Ebook indisponible", indispoTxt: "Cet ebook n’est pas en vente pour le moment. Aucun paiement n’a été effectué.",
+    bonjour: "Assalamou aleykoum,", renonciation: "Vous avez demandé à recevoir le fichier PDF immédiatement et reconnu perdre votre droit de rétractation dès le début du téléchargement.",
+    usage: "Fichier PDF à imprimer chez vous ou chez un imprimeur, pour votre usage personnel et familial. Merci de ne pas partager ni revendre le fichier.", total: "Total payé", cgv: "Conditions générales de vente",
+    case: (u) => `J’accepte les [conditions générales de vente](${u}). Je demande à recevoir le fichier PDF immédiatement et je reconnais perdre mon droit de rétractation dès le début du téléchargement. Aucun livret papier n’est envoyé.`,
+    indispo: "Livret indisponible", indispoTxt: "Ce livret n’est pas en vente pour le moment. Aucun paiement n’a été effectué.",
     attente: "Paiement en cours", attenteTxt: "Votre banque n’a pas encore confirmé le paiement. Vous recevrez le lien par e-mail dès qu’il sera validé.",
     expire: "Lien expiré", expireTxt: "Ce lien n’est plus valable. Écrivez-nous avec l’e-mail utilisé lors de l’achat : nous vous en enverrons un nouveau.",
     erreur: "Page indisponible", erreurTxt: "Nous n’arrivons pas à retrouver cette commande pour le moment. Si vous avez payé, vous n’avez rien perdu : réessayez dans quelques minutes ou écrivez-nous.",
@@ -24,10 +24,10 @@ const TXT = {
     delai: (d) => `Bağlantı ${d} tarihine kadar geçerlidir. Dosyayı cihazınıza kaydedin.`,
     mail: "Bu bağlantıyı e-posta ile de gönderiyoruz. Gereksiz e-posta klasörüne de bakın.",
     aide: "Bir sorun mu var? Bize yazın:", retour: "Siteye dön", sujet: "Islamedia siparişiniz",
-    bonjour: "Selamün aleyküm,", renonciation: "E-kitabı hemen almak istediğinizi ve indirme başladığında cayma hakkınızı kaybedeceğinizi kabul ettiniz.",
-    usage: "Kişisel ve ailevi kullanım içindir: lütfen dosyayı paylaşmayın ve satmayın.", total: "Ödenen tutar", cgv: "Satış koşulları (Fransızca)",
-    case: (u) => `[Satış koşullarını](${u}) kabul ediyorum. E-kitabı hemen almak istiyorum ve indirme başladığında cayma hakkımı kaybedeceğimi kabul ediyorum.`,
-    indispo: "E-kitap satışta değil", indispoTxt: "Bu e-kitap şu anda satışta değil. Hiçbir ödeme alınmadı.",
+    bonjour: "Selamün aleyküm,", renonciation: "PDF dosyasını hemen almak istediğinizi ve indirme başladığında cayma hakkınızı kaybedeceğinizi kabul ettiniz.",
+    usage: "Evde veya bir matbaada yazdırabileceğiniz PDF dosyasıdır; kişisel ve ailevi kullanım içindir. Lütfen dosyayı paylaşmayın ve satmayın.", total: "Ödenen tutar", cgv: "Satış koşulları (Fransızca)",
+    case: (u) => `[Satış koşullarını](${u}) kabul ediyorum. PDF dosyasını hemen almak istiyorum ve indirme başladığında cayma hakkımı kaybedeceğimi kabul ediyorum. Basılı kitapçık gönderilmez.`,
+    indispo: "Kitapçık satışta değil", indispoTxt: "Bu kitapçık şu anda satışta değil. Hiçbir ödeme alınmadı.",
     attente: "Ödeme bekleniyor", attenteTxt: "Bankanız ödemeyi henüz onaylamadı. Onaylandığında bağlantıyı e-posta ile alacaksınız.",
     expire: "Bağlantının süresi doldu", expireTxt: "Bu bağlantı artık geçerli değil. Satın alırken kullandığınız e-posta adresiyle bize yazın, yenisini gönderelim.",
     erreur: "Sayfa kullanılamıyor", erreurTxt: "Bu siparişi şu anda bulamıyoruz. Ödeme yaptıysanız kaybınız yok: birkaç dakika sonra tekrar deneyin veya bize yazın.",
