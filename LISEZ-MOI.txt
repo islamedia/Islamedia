@@ -297,6 +297,18 @@ laisser, ils ne gênent pas.
  • Le menu : « Verset du jour », « Nos séries », « Notre méthode » et
    « Bientôt » n'y sont plus depuis le 23/12/2026. Ces parties restent sur l'accueil.
 
+11. CALCUL DE LA ZAKAT (zakat/ et tr/zekat/)
+--------------------------------------------
+ • islamedia.fr/zakat et islamedia.fr/tr/zekat. Le QR code imprimé dans le
+   planner Ramadan pour adultes mène à islamedia.fr/zakat : NE CHANGE JAMAIS
+   CETTE ADRESSE.
+ • Rien n'est envoyé ni enregistré : le calcul se fait dans la page.
+ • À mettre à jour chaque année : le seuil de la Grande Mosquée de Paris
+   (en haut de zakat/zakat.js, et son texte dans les deux pages), le montant
+   de la zakat al-fitr, et les cours de l'or et de l'argent proposés avec
+   leur date. Demande à Claude un peu avant le Ramadan.
+ • zakat.js (le calcul) et zakat.css (l'apparence) servent aux deux langues.
+
 RÉFÉRENCEMENT (Google)
 ----------------------
  • Titres, descriptions, fil d'Ariane (données structurées) et sitemap.xml
