@@ -1,0 +1,16 @@
+# Petit serveur de livraison des ebooks (Cloudflare Workers). Voir LISEZ-MOI.md.
+name = "islamedia-ventes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+keep_vars = true
+
+[vars]
+SITE = "https://islamedia.fr"
+EXPEDITEUR = "Islamedia <commandes@islamedia.fr>"
+REPONSE = "islamedia.fr@gmail.com"
+JOURS = "7"
+
+# Espace privé où sont rangés les PDF
+[[r2_buckets]]
+binding = "EBOOKS"
+bucket_name = "islamedia-ebooks"
