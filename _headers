@@ -1,0 +1,5 @@
+# Lu par Cloudflare Pages seulement : l'adresse technique en .pages.dev reste hors de Google
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
