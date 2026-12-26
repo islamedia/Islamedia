@@ -116,7 +116,9 @@ laisser, ils ne gênent pas.
    Les boutons apparaissent tout seuls quand un lien est rempli : dans la
    partie Contact de l'accueil, sur les séries vidéo et en bas de chaque page.
    TikTok et Instagram sont déjà remplis (@islamedia.fr sur les deux).
-   Il reste YouTube, ton e-mail et ton nom.
+   L'e-mail aussi. Il reste YouTube.
+   Nom, adresse, téléphone et SIRET : dans mentions-legales.html et
+   tr/yasal-bilgiler.html.
    Le même bloc contient les dates du Ramadan (voir la partie 6).
    Sur GitHub : clique sur script.js > icône crayon > modifie >
    « Commit changes ». Le site se met à jour en une minute environ.
@@ -300,5 +302,7 @@ RÉFÉRENCEMENT (Google)
  • Titres, descriptions, fil d'Ariane (données structurées) et sitemap.xml
    sont en place (26/12/2026). Adresse à donner à Google Search Console :
    https://islamedia.fr/sitemap.xml
+   Ne supprime pas google5f49704b3c31ff9b.html : Google s'en sert pour
+   vérifier que le site est à toi.
  • Chaque année : mettre à jour l'année et les dates du Ramadan dans le titre,
    la description et le paragraphe de la page des horaires (FR et TR).
