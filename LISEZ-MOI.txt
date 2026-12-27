@@ -329,3 +329,7 @@ VENTE DES LIVRETS PDF
  • Le programme de vente (Stripe) et sa notice sont dans serveur-ventes/.
    Il tourne chez Cloudflare, pas ici. Ne mets jamais un PDF payant ni une
    clé secrète dans ce dépôt : tout le monde peut le lire.
+
+Statistiques de visite
+ • Cloudflare Web Analytics : le code se trouve juste avant </body> sur chaque page.
+   Toute nouvelle page doit le contenir aussi.
