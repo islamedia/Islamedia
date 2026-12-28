@@ -309,6 +309,21 @@ laisser, ils ne gênent pas.
    leur date. Demande à Claude un peu avant le Ramadan.
  • zakat.js (le calcul) et zakat.css (l'apparence) servent aux deux langues.
 
+12. DÉCOUVRIR L'ISLAM (decouvrir/)
+----------------------------------
+ • En ligne depuis le 28/12/2026 : islamedia.fr/decouvrir, en français
+   seulement pour l'instant. Thème ouvert : « Les bases de l'islam »,
+   6 leçons de 8 écrans (couverture, 5 idées, 1 question, 1 fin avec avis).
+ • Les textes sont dans decouvrir/index.html. Chaque leçon commence par
+   data-lecon="…" et chaque écran par <article class="l-ecran">. La bonne
+   réponse de la question porte data-ok ; data-relire donne l'écran à
+   revoir (0 = la couverture).
+ • Les versets viennent des pages Coran du site. Vérifie toujours la source
+   d'un texte avant de le changer.
+ • La progression et les avis (Oui / Pas trop) restent dans le navigateur de
+   la personne : rien n'est envoyé, tu ne les vois pas.
+ • « Bientôt » : Histoires des prophètes, Questions fréquentes, Espace enfants.
+
 RÉFÉRENCEMENT (Google)
 ----------------------
  • Titres, descriptions, fil d'Ariane (données structurées) et sitemap.xml
