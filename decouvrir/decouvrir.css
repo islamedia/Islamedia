@@ -174,13 +174,13 @@ a.etape:hover { background: rgba(244,240,230,.15); }
 .quarante .un { fill: var(--or); transform: scale(1.25); }
 .quarante b { color: var(--or-clair); }
 .six ol { width: 100%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-.six li { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border-radius: 16px; font: 800 1.05rem/1.2 var(--police-titre); background: rgba(244,240,230,.1); }
+.six li { display: flex; align-items: center; gap: 9px; padding: 14px 10px; border-radius: 16px; font: 800 1rem/1.2 var(--police-titre); background: rgba(244,240,230,.1); }
 .six li:first-child { background: var(--ivoire); color: var(--vert); }
 .six .d-et { font-size: 26px; }
-.livres li { min-height: 104px; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 14px 14px 22px; border-radius: 6px 14px 14px 6px; background: var(--brume); color: var(--vert); box-shadow: inset 9px 0 0 #A9BDB0; }
+.livres li { min-height: 104px; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 8px 14px 20px; border-radius: 6px 14px 14px 6px; background: var(--brume); color: var(--vert); box-shadow: inset 9px 0 0 #A9BDB0; }
 .livres li:last-child { background: var(--or); color: var(--nuit); box-shadow: inset 9px 0 0 #A07F3E; }
 .livres b { font: 800 1.2rem/1.2 var(--police-titre); }
-.livres span { font-size: .96rem; }
+.livres span { font-size: .92rem; letter-spacing: -.01em; }
 @media (max-width: 760px) { .d-cartes { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 480px) { .d-une__pied .btn { flex: 1 1 100%; } }
 @media (max-height: 700px) { .l-ecran h2 { margin: 8px 0; font-size: 1.65rem; } .l-ecran > div > p { font-size: 1.05rem; line-height: 1.5; } .l-ecran .l-src { margin-top: 8px; } .l-aller { margin-top: 4px; } .l-ecran .grand { font-size: 4rem; } .l-visu--verset { padding: 14px 18px; } .l-ecran .l-ar { font-size: 1.9rem; line-height: 1.7; } .frise ol { gap: 8px; } .livres li { min-height: 78px; } .chiffres ul { margin-top: 4px; } .route svg { max-height: 28svh; } .l-visu.scene svg { width: min(100%, 46svh); } .l-haut, .l-bas { padding-block: 8px; } .l-visu { min-height: 150px; margin-bottom: 12px; } .geante { font-size: 160px; } .chaine .d-et { font-size: 28px; } .chaine ol::before { left: 13px; } .chaine ol { gap: 3px; } }

@@ -27,12 +27,12 @@ const REGLAGES = {
   /* Langue de la page : français par défaut, turc sur les pages tr/ du site */
   var TR = racine.lang === "tr";
   var TEXTES = TR ? {
-    clair: "Açık moda geç", sombre: "Koyu moda geç", ouvrir: "Menüyü aç", fermer: "Menüyü kapat", nombres: "tr-TR",
+    clair: "Açık moda geç", sombre: "Koyu moda geç", ouvrir: "Menüyü aç", fermer: "Menüyü kapat", nombres: "tr-TR", jour: "Bugün",
     copie: function (ref) { return ref + (ref.indexOf("–") > -1 ? " ayetlerinin" : " ayetinin") + " bağlantısı kopyalandı"; },
     verset: function (nom, v) { return nom + " Suresi, " + v + ". ayet"; }, aller: "Ayete git",
     trop: function (nom, nb) { return nom + " Suresi " + nb + " ayettir."; }, sourates: "Kur’an’da 114 sure vardır."
   } : {
-    clair: "Passer en mode clair", sombre: "Passer en mode sombre", ouvrir: "Ouvrir le menu", fermer: "Fermer le menu", nombres: "fr-FR",
+    clair: "Passer en mode clair", sombre: "Passer en mode sombre", ouvrir: "Ouvrir le menu", fermer: "Fermer le menu", nombres: "fr-FR", jour: "Aujourd’hui",
     copie: function (ref) { return (ref.indexOf("–") > -1 ? "Lien des versets " : "Lien du verset ") + ref + " copié"; },
     verset: function (nom, v) { return "Sourate " + nom + ", verset " + v; }, aller: "Aller au verset",
     trop: function (nom, nb) { return "La sourate " + nom + " compte " + nb + " versets."; }, sourates: "Le Coran compte 114 sourates."
@@ -148,38 +148,40 @@ const REGLAGES = {
     else el.classList.add("visible");
   });
 
-  /* 8. Verset du jour (un verset différent chaque jour) ------------------------ */
-  var donnees = [];
-  try { donnees = JSON.parse((document.getElementById("donnees-versets") || {}).textContent || "[]"); } catch (e) {}
+  /* 8. Verset du jour : la liste est dans versets.json (tr/ayetler.json en turc) ----
+        Un verset par jour, à l'heure du visiteur. Sans la liste, le verset écrit dans la page reste affiché. */
   var cadre = document.querySelector("[data-verset]");
-  if (cadre && donnees.length) {
+  if (cadre && window.fetch) fetch(cadre.getAttribute("data-verset")).then(function (r) { return r.ok ? r.json() : []; }).then(function (donnees) {
+    if (!donnees.length) return;
     var zoneAr = cadre.querySelector(".verset__ar");
     var zoneFr = cadre.querySelector(".verset__fr");
     var zoneRef = cadre.querySelector(".verset__ref");
     var nav = document.querySelector("[data-verset-nav]");
-    var points = nav ? nav.querySelector(".points") : null;
-    var indice = Math.floor(Date.now() / 86400000) % donnees.length;
+    var quand = document.querySelector("[data-verset-jour]");
+    var ici = new Date(), decalage = 0;
+    var jour = Math.floor(Date.UTC(ici.getFullYear(), ici.getMonth(), ici.getDate()) / 86400000);
 
-    if (points) {
-      donnees.forEach(function () { points.appendChild(document.createElement("span")); });
-    }
     function remplir() {
-      var v = donnees[indice];
+      var v = donnees[(((jour + decalage) % donnees.length) + donnees.length) % donnees.length];
+      var mots = v.ar.split(" "), pas = Math.min(1, 16 / mots.length);
       zoneAr.textContent = "";
-      v.ar.split(" ").forEach(function (mot, k) {
+      mots.forEach(function (mot, k) {
         var s = document.createElement("span");
         s.className = "mot";
-        s.style.setProperty("--k", k);
+        s.style.setProperty("--k", (k * pas).toFixed(2));
         s.textContent = mot;
         zoneAr.appendChild(s);
         zoneAr.appendChild(document.createTextNode(" "));
       });
       zoneFr.textContent = v.t;
       zoneRef.textContent = v.ref;
-      if (points) tous("span", points).forEach(function (p, i) { p.classList.toggle("actif", i === indice); });
+      if (quand) {
+        var d = new Date(ici.getFullYear(), ici.getMonth(), ici.getDate() + decalage);
+        quand.textContent = decalage === 0 ? TEXTES.jour : d.toLocaleDateString(TEXTES.nombres, { day: "numeric", month: "long" });
+      }
     }
-    function afficher(nouvel) {
-      indice = (nouvel + donnees.length) % donnees.length;
+    function afficher(pas) {
+      decalage += pas;
       cadre.classList.add("deja-vu");
       if (reduit) { remplir(); return; }
       cadre.classList.add("change");
@@ -188,10 +190,10 @@ const REGLAGES = {
     remplir();
     if (nav) {
       nav.hidden = false;
-      nav.querySelector("[data-precedent]").addEventListener("click", function () { afficher(indice - 1); });
-      nav.querySelector("[data-suivant]").addEventListener("click", function () { afficher(indice + 1); });
+      nav.querySelector("[data-precedent]").addEventListener("click", function () { afficher(-1); });
+      nav.querySelector("[data-suivant]").addEventListener("click", function () { afficher(1); });
     }
-  }
+  }).catch(function () {});
 
   /* 9. Liens des réseaux, e-mail et nom de l'éditeur (bloc RÉGLAGES) ---------- */
   tous("[data-lien]").forEach(function (a) {
@@ -347,7 +349,7 @@ const REGLAGES = {
   /* Bouton de langue : garder le verset (#v13) ou la page du Mushaf (#42) en changeant de langue */
   tous("[data-lien-langue]").forEach(function (a) {
     a.addEventListener("click", function () {
-      if (/^#v?\d+$/.test(window.location.hash)) a.href = a.href.split("#")[0] + window.location.hash;
+      if (/^#(v?\d+|bases|lecon-\d+)$/.test(window.location.hash)) a.href = a.href.split("#")[0] + window.location.hash;
     });
   });
 })();

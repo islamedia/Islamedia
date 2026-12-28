@@ -21,11 +21,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="images/icone-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
 <link rel="preload" href="polices/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/scheherazade-new.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261226c">
+<link rel="stylesheet" href="style.css?v=20261228">
 <script>
   /* Applique le thème (clair ou sombre) avant l'affichage, pour éviter un flash. */
   (function () {
@@ -36,7 +38,7 @@
     d.setAttribute("data-theme", t);
   })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://islamedia.fr/#organisation","name":"Islamedia.fr","url":"https://islamedia.fr/","logo":"https://islamedia.fr/images/apple-touch-icon.png","sameAs":["https://www.instagram.com/islamedia.fr/","https://www.tiktok.com/@islamedia.fr"]},{"@type":"WebSite","@id":"https://islamedia.fr/#site","name":"Islamedia.fr","alternateName":"Islamedia","url":"https://islamedia.fr/","inLanguage":["fr","tr"],"publisher":{"@id":"https://islamedia.fr/#organisation"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://islamedia.fr/#organisation","name":"Islamedia.fr","url":"https://islamedia.fr/","logo":"https://islamedia.fr/images/logo-islamedia.png","sameAs":["https://www.instagram.com/islamedia.fr/","https://www.tiktok.com/@islamedia.fr"]},{"@type":"WebSite","@id":"https://islamedia.fr/#site","name":"Islamedia.fr","alternateName":"Islamedia","url":"https://islamedia.fr/","inLanguage":["fr","tr"],"publisher":{"@id":"https://islamedia.fr/#organisation"}}]}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -88,7 +90,7 @@
       <p class="hero__slogan apparait" style="--delai:1.5s">Comprendre l’islam, <span class="or">sources</span> à l’appui.</p>
       <p class="hero__intro apparait" style="--delai:1.65s">Des vidéos courtes en français sur le Coran, les prophètes et la croyance. Chaque verset est cité avec sa référence.</p>
       <div class="hero__actions apparait" style="--delai:1.8s">
-        <a class="btn btn--or" href="#series">Découvrir nos séries</a>
+        <a class="btn btn--or" href="decouvrir/">Découvrir l’islam</a>
         <a class="btn btn--clair" href="coran/">Lire le Coran</a>
         <a class="btn btn--clair" href="visite/">Visites en 3D</a>
         <a class="btn btn--clair" href="quiz/">Faire le quiz</a>
@@ -127,7 +129,7 @@
         <p class="surtitre">Verset du jour</p>
         <h2 class="section__titre" id="titre-verset">Un verset à méditer</h2>
       </div>
-      <figure class="mihrab" data-reveal data-verset>
+      <figure class="mihrab" data-reveal data-verset="versets.json">
         <svg class="mihrab__arc" viewBox="0 0 600 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M1 190 V150 C1 62 196 32 300 12 C404 32 599 62 599 150 V190"/><path opacity=".55" d="M22 190 V154 C22 76 206 52 300 34 C394 52 578 76 578 154 V190"/><path class="apex" d="M300 2 L301.72 7.84 L307.07 4.93 L304.16 10.28 L310 12 L304.16 13.72 L307.07 19.07 L301.72 16.16 L300 22 L298.28 16.16 L292.93 19.07 L295.84 13.72 L290 12 L295.84 10.28 L292.93 4.93 L298.28 7.84 Z"/></svg>
         <div class="mihrab__corps" aria-live="polite">
           <span class="pilier pilier--1" aria-hidden="true"></span><span class="pilier pilier--2" aria-hidden="true"></span>
@@ -142,7 +144,7 @@
       </figure>
       <div class="verset__nav" data-verset-nav hidden>
         <button type="button" data-precedent aria-label="Verset précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="points" aria-hidden="true"></div>
+        <p class="verset__jour" data-verset-jour></p>
         <button type="button" data-suivant aria-label="Verset suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <p class="source">Texte arabe : <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (lecture Hafs), comparé lettre par lettre avec l’édition du Complexe du Roi Fahd. Traduction du sens : Muhammad Hamidullah, texte de <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">Tanzil.net</a> (mise à jour du 18 juillet 2011).</p>
@@ -158,67 +160,13 @@
     </div>
   </section>
 
-  <!-- SERIES:DEBUT -->
-  <!-- ===================== SÉRIES ===================== -->
-  <section class="section series" id="series" aria-labelledby="titre-series">
-    <div class="conteneur">
-      <div class="entete-section" data-reveal>
-        <p class="surtitre">Nos séries</p>
-        <h2 class="section__titre" id="titre-series">Des vidéos courtes, des sources solides</h2>
-        <p class="section__intro">Une minute pour comprendre un sujet, avec le verset ou le hadith à l’écran. Les faits sont toujours séparés des interprétations.</p>
-      </div>
-      <div class="grille-series">
-        <article class="carte serie" data-reveal>
-          <div class="serie__visuel" aria-hidden="true"><svg class="anim-onde" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="30" r=".9" fill="#F4F0E6" opacity=".35"/><circle cx="210" cy="24" r=".9" fill="#F4F0E6" opacity=".35"/><circle cx="34" cy="150" r=".9" fill="#F4F0E6" opacity=".35"/><circle cx="196" cy="160" r=".9" fill="#F4F0E6" opacity=".35"/><circle cx="78" cy="16" r=".9" fill="#F4F0E6" opacity=".35"/><circle cx="160" cy="168" r=".9" fill="#F4F0E6" opacity=".35"/><circle cx="226" cy="98" r=".9" fill="#F4F0E6" opacity=".35"/><circle cx="10" cy="96" r=".9" fill="#F4F0E6" opacity=".35"/><circle class="onde" style="--i:0" cx="120" cy="90" r="78"/><circle class="onde" style="--i:1" cx="120" cy="90" r="78"/><circle class="onde" style="--i:2" cx="120" cy="90" r="78"/><circle class="onde" style="--i:3" cx="120" cy="90" r="78"/><circle class="eclat" style="--i:0;--x:-5.58px;--y:-63.76px" cx="120" cy="90" r="2.2"/><circle class="eclat" style="--i:1;--x:42.71px;--y:-61.65px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:2;--x:62.31px;--y:-59.28px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:3;--x:70.84px;--y:-4.78px" cx="120" cy="90" r="2.2"/><circle class="eclat" style="--i:4;--x:81.23px;--y:11.21px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:5;--x:45.2px;--y:49.45px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:6;--x:39.84px;--y:67.06px" cx="120" cy="90" r="2.2"/><circle class="eclat" style="--i:7;--x:-13.92px;--y:87.9px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:8;--x:-26.17px;--y:69.22px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:9;--x:-73.93px;--y:41.95px" cx="120" cy="90" r="2.2"/><circle class="eclat" style="--i:10;--x:-66.63px;--y:21.47px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:11;--x:-75.18px;--y:-30.16px" cx="120" cy="90" r="1.5"/><circle class="eclat" style="--i:12;--x:-54.99px;--y:-36.5px" cx="120" cy="90" r="2.2"/><circle class="eclat" style="--i:13;--x:-22.15px;--y:-73.75px" cx="120" cy="90" r="1.5"/><circle class="noyau" cx="120" cy="90" r="7" filter="url(#lueur)"/></svg></div>
-          <div class="serie__corps">
-            <p class="serie__tag">Science &amp; Coran</p>
-            <h3>Le Big Bang dans le Coran ?</h3>
-            <p class="serie__texte">Ce que dit le verset, ce qu’en disent les savants, et ce qui relève de l’interprétation.</p>
-            <div class="serie__verset"><p class="serie__ar" lang="ar" dir="rtl">رَتْقًا فَفَتَقْنَٰهُمَا</p><p class="serie__ref">Sourate Al‑Anbiya (21), verset 30 · extrait</p></div>
-            <a class="serie__lien" data-lien="tiktok" hidden>Voir sur TikTok <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </article>
-        <article class="carte serie" data-reveal style="--delai:.1s">
-          <div class="serie__visuel" aria-hidden="true"><svg class="anim-miel" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><path class="alveole" style="--i:0" d="M120 70 L137.32 80 L137.32 100 L120 110 L102.68 100 L102.68 80 Z"/><path class="alveole" style="--i:1" d="M158.11 70 L175.43 80 L175.43 100 L158.11 110 L140.78 100 L140.78 80 Z"/><path class="alveole" style="--i:2" d="M139.05 103 L156.37 113 L156.37 133 L139.05 143 L121.73 133 L121.73 113 Z"/><path class="alveole" style="--i:3" d="M100.95 103 L118.27 113 L118.27 133 L100.95 143 L83.63 133 L83.63 113 Z"/><path class="alveole" style="--i:4" d="M81.89 70 L99.22 80 L99.22 100 L81.89 110 L64.57 100 L64.57 80 Z"/><path class="alveole" style="--i:5" d="M100.95 37 L118.27 47 L118.27 67 L100.95 77 L83.63 67 L83.63 47 Z"/><path class="alveole" style="--i:6" d="M139.05 37 L156.37 47 L156.37 67 L139.05 77 L121.73 67 L121.73 47 Z"/><g transform="translate(120 90)"><g class="abeille"><ellipse class="aile" cx="-1" cy="-7" rx="4" ry="6.5"/><ellipse class="aile" cx="4" cy="-6.5" rx="3.5" ry="5.5"/><ellipse cx="2" cy="0" rx="8" ry="5" fill="#C5A15B"/><path d="M0 -4.6 V4.6 M4 -4.4 V4.4" stroke="#17241E" stroke-width="1.8"/><circle cx="-7.5" cy="-.5" r="3.4" fill="#17241E" stroke="#C5A15B" stroke-width="1"/><path d="M10 0 l4 0" stroke="#C5A15B" stroke-width="1.6" stroke-linecap="round"/></g></g></svg></div>
-          <div class="serie__corps">
-            <p class="serie__tag">Signes dans la nature</p>
-            <h3>L’abeille dans le Coran</h3>
-            <p class="serie__texte">Une sourate porte son nom. Ce que le texte en dit, ce que la science observe, et la différence entre les deux.</p>
-            <div class="serie__verset"><p class="serie__ar" lang="ar" dir="rtl">ٱلنَّحْلِ</p><p class="serie__ref">Sourate An‑Nahl (16), verset 68 · extrait</p></div>
-            <a class="serie__lien" data-lien="tiktok" hidden>Voir sur TikTok <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </article>
-        <article class="carte serie" data-reveal>
-          <div class="serie__visuel" aria-hidden="true"><svg class="anim-25" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><circle class="anneau" cx="120" cy="90" r="78"/><path class="point" style="--i:0" d="M120 23.8 L121.01 26.99 L124.2 28 L121.01 29.01 L120 32.2 L118.99 29.01 L115.8 28 L118.99 26.99 Z"/><path class="point" style="--i:1" d="M135.42 25.75 L136.43 28.94 L139.62 29.95 L136.43 30.96 L135.42 34.15 L134.41 30.96 L131.22 29.95 L134.41 28.94 Z"/><path class="point" style="--i:2" d="M149.87 31.47 L150.88 34.66 L154.07 35.67 L150.88 36.68 L149.87 39.87 L148.86 36.68 L145.67 35.67 L148.86 34.66 Z"/><path class="point" style="--i:3" d="M162.44 40.6 L163.45 43.79 L166.64 44.8 L163.45 45.81 L162.44 49 L161.43 45.81 L158.24 44.8 L161.43 43.79 Z"/><path class="point" style="--i:4" d="M172.35 52.58 L173.36 55.77 L176.55 56.78 L173.36 57.79 L172.35 60.98 L171.34 57.79 L168.15 56.78 L171.34 55.77 Z"/><path class="point" style="--i:5" d="M178.97 66.64 L179.98 69.83 L183.17 70.84 L179.98 71.85 L178.97 75.04 L177.96 71.85 L174.77 70.84 L177.96 69.83 Z"/><path class="point" style="--i:6" d="M181.88 81.91 L182.89 85.1 L186.08 86.11 L182.89 87.12 L181.88 90.31 L180.87 87.12 L177.68 86.11 L180.87 85.1 Z"/><path class="point" style="--i:7" d="M180.9 97.42 L181.91 100.61 L185.1 101.62 L181.91 102.63 L180.9 105.82 L179.89 102.63 L176.7 101.62 L179.89 100.61 Z"/><path class="point" style="--i:8" d="M176.1 112.2 L177.11 115.39 L180.3 116.4 L177.11 117.41 L176.1 120.6 L175.09 117.41 L171.9 116.4 L175.09 115.39 Z"/><path class="point" style="--i:9" d="M167.77 125.32 L168.78 128.51 L171.97 129.52 L168.78 130.53 L167.77 133.72 L166.76 130.53 L163.57 129.52 L166.76 128.51 Z"/><path class="point" style="--i:10" d="M156.44 135.96 L157.45 139.15 L160.64 140.16 L157.45 141.17 L156.44 144.36 L155.43 141.17 L152.24 140.16 L155.43 139.15 Z"/><path class="point" style="--i:11" d="M142.82 143.45 L143.83 146.64 L147.02 147.65 L143.83 148.66 L142.82 151.85 L141.81 148.66 L138.62 147.65 L141.81 146.64 Z"/><path class="point" style="--i:12" d="M127.77 147.31 L128.78 150.5 L131.97 151.51 L128.78 152.52 L127.77 155.71 L126.76 152.52 L123.57 151.51 L126.76 150.5 Z"/><path class="point" style="--i:13" d="M112.23 147.31 L113.24 150.5 L116.43 151.51 L113.24 152.52 L112.23 155.71 L111.22 152.52 L108.03 151.51 L111.22 150.5 Z"/><path class="point" style="--i:14" d="M97.18 143.45 L98.19 146.64 L101.38 147.65 L98.19 148.66 L97.18 151.85 L96.17 148.66 L92.98 147.65 L96.17 146.64 Z"/><path class="point" style="--i:15" d="M83.56 135.96 L84.57 139.15 L87.76 140.16 L84.57 141.17 L83.56 144.36 L82.55 141.17 L79.36 140.16 L82.55 139.15 Z"/><path class="point" style="--i:16" d="M72.23 125.32 L73.24 128.51 L76.43 129.52 L73.24 130.53 L72.23 133.72 L71.22 130.53 L68.03 129.52 L71.22 128.51 Z"/><path class="point" style="--i:17" d="M63.9 112.2 L64.91 115.39 L68.1 116.4 L64.91 117.41 L63.9 120.6 L62.89 117.41 L59.7 116.4 L62.89 115.39 Z"/><path class="point" style="--i:18" d="M59.1 97.42 L60.11 100.61 L63.3 101.62 L60.11 102.63 L59.1 105.82 L58.09 102.63 L54.9 101.62 L58.09 100.61 Z"/><path class="point" style="--i:19" d="M58.12 81.91 L59.13 85.1 L62.32 86.11 L59.13 87.12 L58.12 90.31 L57.11 87.12 L53.92 86.11 L57.11 85.1 Z"/><path class="point" style="--i:20" d="M61.03 66.64 L62.04 69.83 L65.23 70.84 L62.04 71.85 L61.03 75.04 L60.02 71.85 L56.83 70.84 L60.02 69.83 Z"/><path class="point" style="--i:21" d="M67.65 52.58 L68.66 55.77 L71.85 56.78 L68.66 57.79 L67.65 60.98 L66.64 57.79 L63.45 56.78 L66.64 55.77 Z"/><path class="point" style="--i:22" d="M77.56 40.6 L78.57 43.79 L81.76 44.8 L78.57 45.81 L77.56 49 L76.55 45.81 L73.36 44.8 L76.55 43.79 Z"/><path class="point" style="--i:23" d="M90.13 31.47 L91.14 34.66 L94.33 35.67 L91.14 36.68 L90.13 39.87 L89.12 36.68 L85.93 35.67 L89.12 34.66 Z"/><path class="point" style="--i:24" d="M104.58 25.75 L105.59 28.94 L108.78 29.95 L105.59 30.96 L104.58 34.15 L103.57 30.96 L100.38 29.95 L103.57 28.94 Z"/><text class="nb" x="120" y="104" text-anchor="middle">25</text></svg></div>
-          <div class="serie__corps">
-            <p class="serie__tag">Les prophètes</p>
-            <h3>Les 25 prophètes cités dans le Coran</h3>
-            <p class="serie__texte">Leurs noms et leurs histoires, racontés avec leurs sources, sans jamais les représenter.</p>
-            <div class="serie__verset"><p class="serie__ref">Aucun personnage n’est dessiné, par respect.</p></div>
-            <a class="serie__lien" data-lien="tiktok" hidden>Voir sur TikTok <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </article>
-        <article class="carte serie" data-reveal style="--delai:.1s">
-          <div class="serie__visuel" aria-hidden="true"><svg class="anim-un" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg"><circle class="cercle" cx="120" cy="90" r="76"/><line class="rayon" style="--i:0" x1="120" y1="73" x2="120" y2="30"/><line class="rayon" style="--i:1" x1="132.02" y1="77.98" x2="162.43" y2="47.57"/><line class="rayon" style="--i:2" x1="137" y1="90" x2="180" y2="90"/><line class="rayon" style="--i:3" x1="132.02" y1="102.02" x2="162.43" y2="132.43"/><line class="rayon" style="--i:4" x1="120" y1="107" x2="120" y2="150"/><line class="rayon" style="--i:5" x1="107.98" y1="102.02" x2="77.57" y2="132.43"/><line class="rayon" style="--i:6" x1="103" y1="90" x2="60" y2="90"/><line class="rayon" style="--i:7" x1="107.98" y1="77.98" x2="77.57" y2="47.57"/><path class="etoile8" d="M120 54 L145.46 115.46 L84 90 L145.46 64.54 L120 126 L94.54 64.54 L156 90 L94.54 115.46 Z"/><circle class="noyau" cx="120" cy="90" r="6.5" filter="url(#lueur)"/></svg></div>
-          <div class="serie__corps">
-            <p class="serie__tag">Croyance</p>
-            <h3>Le Tawhid, l’unicité de Dieu</h3>
-            <p class="serie__texte">Les grandes questions sur la foi, comme « Qui a créé Allah ? », expliquées simplement à partir des textes.</p>
-            <div class="serie__verset"><p class="serie__ar" lang="ar" dir="rtl">قُلْ هُوَ ٱللَّهُ أَحَدٌ</p><p class="serie__ref">Sourate Al‑Ikhlas (112), verset 1</p></div>
-            <a class="serie__lien" data-lien="tiktok" hidden>Voir sur TikTok <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  <!-- SERIES:FIN -->
 
   <!-- ===================== MÉTHODE ===================== -->
   <section class="section methode" id="methode" aria-labelledby="titre-methode">
     <div class="conteneur">
       <div class="entete-section" data-reveal>
         <p class="surtitre">Notre méthode</p>
-        <h2 class="section__titre" id="titre-methode">Quatre règles, dans chaque vidéo</h2>
+        <h2 class="section__titre" id="titre-methode">Quatre règles, à chaque fois</h2>
       </div>
       <div class="grille-methode">
         <article class="carte engagement" data-reveal>
@@ -315,7 +263,6 @@
         <a href="visite/">Visite 3D</a>
         <a href="quiz/">Quiz</a>
         <a href="zakat/">Zakat</a>
-        <a href="#series">Nos séries</a>
         <a href="#methode">Notre méthode</a>
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="tr/" hreflang="tr" lang="tr" data-lien-langue>Türkçe</a>
@@ -325,11 +272,8 @@
   </div>
 </footer>
 
-<!-- Versets affichés dans « Verset du jour » : texte arabe Tanzil vérifié, traduction QuranEnc.
-     Ne les modifie pas à la main : il faut ajouter un verset à partir d'une source vérifiée. -->
-<script type="application/json" id="donnees-versets">[{"ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ", "t": "Lis, au nom de ton Seigneur qui a créé,", "ref": "Sourate Al‑‘Alaq (96), verset 1"}, {"ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "t": "A côté de la difficulté est, certes, une facilité!", "ref": "Sourate Ash‑Sharh (94), verset 5"}, {"ar": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ", "t": "Lequel donc des bienfaits de votre Seigneur nierez-vous?", "ref": "Sourate Ar‑Rahman (55), verset 13"}, {"ar": "وَأَوْحَىٰ رَبُّكَ إِلَى ٱلنَّحْلِ أَنِ ٱتَّخِذِى مِنَ ٱلْجِبَالِ بُيُوتًا وَمِنَ ٱلشَّجَرِ وَمِمَّا يَعْرِشُونَ", "t": "[Et voilà] ce que ton Seigneur révéla aux abeilles: «Prenez des demeures dans les montagnes, les arbres, et les treillages que [les hommes] font.", "ref": "Sourate An‑Nahl (16), verset 68"}]</script>
 <script src="horaires.js?v=20261226c" defer></script>
-<script src="script.js?v=20261226b" defer></script>
+<script src="script.js?v=20261228" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a21364d0e4af40eea0091bd7a5fe36a8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

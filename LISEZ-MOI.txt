@@ -29,7 +29,8 @@ données, pas de logiciel à installer.
                           Pour l'arabe : Scheherazade New 4.400 de SIL, réglée pour
                           écrire la kasra sous la lettre quand il y a une chadda
                           (ٱلدِّينِ).
-  images/ ............... motif, favicon, icône iPhone, aperçus de partage
+  favicon.ico ........... logo (croissant et lecture) pour Google et les onglets
+  images/ ............... motif, logo, icône iPhone, aperçus de partage
   CNAME ................. indique à GitHub Pages ton adresse : islamedia.fr
   robots.txt, sitemap.xml  pour Google
   .nojekyll ............. fichier technique pour GitHub Pages (il peut être caché)
@@ -114,7 +115,7 @@ laisser, ils ne gênent pas.
  • Tes liens (TikTok, Instagram, YouTube), ton e-mail et ton nom :
    ouvre script.js, remplis le bloc RÉGLAGES tout en haut, enregistre.
    Les boutons apparaissent tout seuls quand un lien est rempli : dans la
-   partie Contact de l'accueil, sur les séries vidéo et en bas de chaque page.
+   partie Contact de l'accueil et en bas de chaque page.
    TikTok et Instagram sont déjà remplis (@islamedia.fr sur les deux).
    L'e-mail aussi. Il reste YouTube.
    Nom, adresse, téléphone et SIRET : dans mentions-legales.html et
@@ -165,6 +166,9 @@ laisser, ils ne gênent pas.
    directement la page 440 ; le site reprend à la dernière page lue.
  • Pour ajouter un verset, ne le tape jamais à la main : demande-le à partir
    de ces sources.
+ • « Verset du jour » : 366 versets dans versets.json (français) et 362 dans
+   tr/ayetler.json (turc), repris des pages Coran du site. Un verset par jour,
+   sans répétition pendant un an ; il change à minuit, heure du visiteur.
 
 
 6. HORAIRES DE PRIÈRE
@@ -211,8 +215,8 @@ laisser, ils ne gênent pas.
    modifies un texte français de l'accueil ou des mentions légales, demande
    aussi sa traduction, sinon la fabrication du site s'arrête (c'est voulu :
    la page turque ne peut pas rester en retard).
- • Les vidéos n'existent qu'en français : la version turque n'a donc pas
-   la rubrique « Nos séries » (ni dans le menu, ni sur l'accueil).
+ • La rubrique « Nos séries » (vidéos) a été retirée de l'accueil et des
+   pieds de page le 28/12/2026. Elle reste dans l'historique GitHub.
  • Le menu est le même sur toutes les pages (y compris les mentions
    légales) : il est fabriqué à un seul endroit (outils/coran.py).
  • Les mentions légales turques sont une traduction pour information : c'est
@@ -294,7 +298,7 @@ laisser, ils ne gênent pas.
    numéro (id). Vérifie toujours sa source avant de la publier. Le nombre
    total de questions n'est affiché nulle part sur le site.
  • quiz.js (le jeu) et quiz.css (l'apparence) servent aux deux langues.
- • Le menu : « Verset du jour », « Nos séries », « Notre méthode » et
+ • Le menu : « Verset du jour », « Notre méthode » et
    « Bientôt » n'y sont plus depuis le 23/12/2026. Ces parties restent sur l'accueil.
 
 11. CALCUL DE LA ZAKAT (zakat/ et tr/zekat/)
@@ -309,10 +313,11 @@ laisser, ils ne gênent pas.
    leur date. Demande à Claude un peu avant le Ramadan.
  • zakat.js (le calcul) et zakat.css (l'apparence) servent aux deux langues.
 
-12. DÉCOUVRIR L'ISLAM (decouvrir/)
-----------------------------------
- • En ligne depuis le 28/12/2026 : islamedia.fr/decouvrir, en français
-   seulement pour l'instant. Thème ouvert : « Les bases de l'islam »,
+12. DÉCOUVRIR L'ISLAM (decouvrir/ et tr/islami-kesfet/)
+-------------------------------------------------------
+ • En ligne depuis le 28/12/2026 : islamedia.fr/decouvrir et
+   islamedia.fr/tr/islami-kesfet. decouvrir.js et decouvrir.css servent aux
+   deux langues : un texte changé en français doit l'être aussi en turc. Thème ouvert : « Les bases de l'islam »,
    6 leçons de 8 écrans (couverture, 5 idées, 1 question, 1 fin avec avis).
  • Les textes sont dans decouvrir/index.html. Chaque leçon commence par
    data-lecon="…" et chaque écran par <article class="l-ecran">. La bonne

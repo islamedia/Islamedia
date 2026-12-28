@@ -402,9 +402,7 @@ a.langue__choix:hover, a.langue__choix:focus-visible { background: rgba(197, 161
 .verset__nav button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--carte); color: var(--texte); box-shadow: inset 0 0 0 1px var(--bord); cursor: pointer; transition: box-shadow .25s, color .25s, transform .25s; }
 .verset__nav button:hover { box-shadow: inset 0 0 0 1px var(--or); color: var(--or-texte); transform: translateY(-1px); }
 .verset__nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.points { display: flex; gap: 8px; }
-.points span { width: 7px; height: 7px; border-radius: 4px; background: var(--bord); transition: width .35s var(--doux), background-color .35s; }
-.points span.actif { width: 22px; background: var(--or); }
+.verset__jour { min-width: 7.5em; text-align: center; font-weight: 600; color: var(--texte-doux); }
 .source { margin: 22px auto 0; max-width: 64ch; text-align: center; font-size: .82rem; line-height: 1.6; color: var(--texte-doux); }
 .source a { color: var(--or-texte); text-underline-offset: 3px; }
 

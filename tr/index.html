@@ -21,11 +21,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../images/icone-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
 <link rel="preload" href="../polices/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../polices/scheherazade-new.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=20261226c">
+<link rel="stylesheet" href="../style.css?v=20261228">
 <script>
   /* Applique le thème (clair ou sombre) avant l'affichage, pour éviter un flash. */
   (function () {
@@ -36,7 +38,7 @@
     d.setAttribute("data-theme", t);
   })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://islamedia.fr/#organisation","name":"Islamedia.fr","url":"https://islamedia.fr/","logo":"https://islamedia.fr/images/apple-touch-icon.png","sameAs":["https://www.instagram.com/islamedia.fr/","https://www.tiktok.com/@islamedia.fr"]},{"@type":"WebSite","@id":"https://islamedia.fr/#site","name":"Islamedia.fr","alternateName":"Islamedia","url":"https://islamedia.fr/","inLanguage":["fr","tr"],"publisher":{"@id":"https://islamedia.fr/#organisation"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://islamedia.fr/#organisation","name":"Islamedia.fr","url":"https://islamedia.fr/","logo":"https://islamedia.fr/images/logo-islamedia.png","sameAs":["https://www.instagram.com/islamedia.fr/","https://www.tiktok.com/@islamedia.fr"]},{"@type":"WebSite","@id":"https://islamedia.fr/#site","name":"Islamedia.fr","alternateName":"Islamedia","url":"https://islamedia.fr/","inLanguage":["fr","tr"],"publisher":{"@id":"https://islamedia.fr/#organisation"}}]}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">İçeriğe geç</a>
@@ -47,6 +49,7 @@
   <div class="entete__in">
     <a class="logo" href="#haut" aria-label="Islamedia.fr, başa dön"><span>Islamedia</span><span class="logo__ext">.fr</span></a>
     <nav class="menu" id="menu" aria-label="Ana menü">
+      <a href="islami-kesfet/">Keşfet</a>
       <a href="kuran/">Kur’an</a>
       <a href="namaz-vakitleri/">Namaz vakitleri</a>
       <a href="sanal-tur/">Sanal tur</a>
@@ -126,7 +129,7 @@
         <p class="surtitre">Günün ayeti</p>
         <h2 class="section__titre" id="titre-verset">Üzerinde düşünülecek bir ayet</h2>
       </div>
-      <figure class="mihrab" data-reveal data-verset>
+      <figure class="mihrab" data-reveal data-verset="ayetler.json">
         <svg class="mihrab__arc" viewBox="0 0 600 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M1 190 V150 C1 62 196 32 300 12 C404 32 599 62 599 150 V190"/><path opacity=".55" d="M22 190 V154 C22 76 206 52 300 34 C394 52 578 76 578 154 V190"/><path class="apex" d="M300 2 L301.72 7.84 L307.07 4.93 L304.16 10.28 L310 12 L304.16 13.72 L307.07 19.07 L301.72 16.16 L300 22 L298.28 16.16 L292.93 19.07 L295.84 13.72 L290 12 L295.84 10.28 L292.93 4.93 L298.28 7.84 Z"/></svg>
         <div class="mihrab__corps" aria-live="polite">
           <span class="pilier pilier--1" aria-hidden="true"></span><span class="pilier pilier--2" aria-hidden="true"></span>
@@ -141,7 +144,7 @@
       </figure>
       <div class="verset__nav" data-verset-nav hidden>
         <button type="button" data-precedent aria-label="Önceki ayet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="points" aria-hidden="true"></div>
+        <p class="verset__jour" data-verset-jour></p>
         <button type="button" data-suivant aria-label="Sonraki ayet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <p class="source">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (Hafs kıraati), Kral Fahd Kur’an Basım Kompleksi’nin baskısıyla harf harf karşılaştırıldı. Meal: Diyanet İşleri, <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">Tanzil.net</a> metni (son güncelleme: 27 Aralık 2011).</p>
@@ -254,6 +257,7 @@
         <p class="pied__reseaux" data-si-reseau hidden><span>Bizi takip edin:</span><a data-lien="instagram" hidden>Instagram</a><a data-lien="tiktok" hidden>TikTok</a><a data-lien="youtube" hidden>YouTube</a></p>
       </div>
       <nav aria-label="Alt bilgi bağlantıları">
+        <a href="islami-kesfet/">Keşfet</a>
         <a href="kuran/">Kur’an</a>
         <a href="namaz-vakitleri/">Namaz vakitleri</a>
         <a href="sanal-tur/">3D sanal tur</a>
@@ -268,11 +272,8 @@
   </div>
 </footer>
 
-<!-- Versets affichés dans « Verset du jour » : texte arabe Tanzil vérifié, traduction QuranEnc.
-     Ne les modifie pas à la main : il faut ajouter un verset à partir d'une source vérifiée. -->
-<script type="application/json" id="donnees-versets">[{"ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ", "t": "Yaratan Rabbinin adıyla oku!", "ref": "Alak Suresi (96), 1. ayet"}, {"ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "t": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır.", "ref": "İnşirâh Suresi (94), 5. ayet"}, {"ar": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ", "t": "Ey insanlar ve cinler! Öyleyken, Rabbinizin nimetlerinden hangisini yalanlarsınız?", "ref": "Rahmân Suresi (55), 13. ayet"}, {"ar": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ", "t": "Artık Beni anın, Ben de sizi anayım; Bana şükredin, nankörlük etmeyin.", "ref": "Bakara Suresi (2), 152. ayet"}]</script>
 <script src="../horaires.js?v=20261226c" defer></script>
-<script src="../script.js?v=20261226b" defer></script>
+<script src="../script.js?v=20261228" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a21364d0e4af40eea0091bd7a5fe36a8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
