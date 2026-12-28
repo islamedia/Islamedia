@@ -33,7 +33,7 @@ html:not(.js) [data-js] { display: none; }
 .fq-r { padding: 2px 20px 18px 64px; }
 .fq-r p { line-height: 1.62; color: var(--texte-doux); text-wrap: pretty; }
 .fq-r .fq-court { margin-bottom: 8px; font-size: 1.12rem; line-height: 1.45; font-weight: 600; color: var(--texte); }
-.fq-lien { margin-top: 8px; }
+.fq-lien { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 8px; }
 .fq-lien a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--or-texte); text-decoration: none; }
 .fq-lien svg { width: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .fq-src { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; font-size: .92rem; }
