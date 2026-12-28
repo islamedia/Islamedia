@@ -327,7 +327,14 @@ laisser, ils ne gênent pas.
    d'un texte avant de le changer.
  • La progression et les avis (Oui / Pas trop) restent dans le navigateur de
    la personne : rien n'est envoyé, tu ne les vois pas.
- • « Bientôt » : Histoires des prophètes, Questions fréquentes, Espace enfants.
+ • Questions fréquentes : decouvrir/questions/index.html (français) et
+   tr/islami-kesfet/sorular/index.html (turc), 20 questions. questions.js et
+   questions.css servent aux deux langues. Une question = un bloc
+   <details class="fq" id="q-…"> ; garde le même id dans les deux langues.
+   Si tu changes un texte, change-le aussi dans le bloc « application/ld+json »
+   en haut de la page (c'est la version lue par Google).
+   Lien direct vers une question : …/decouvrir/questions/#q-jesus
+ • « Bientôt » : Histoires des prophètes, Espace enfants.
 
 RÉFÉRENCEMENT (Google)
 ----------------------

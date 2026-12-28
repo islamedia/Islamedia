@@ -34,6 +34,12 @@
 .d-carte p { margin-top: 6px; color: var(--texte-doux); line-height: 1.5; }
 .d-carte small { display: inline-block; margin-top: 12px; font-size: .9rem; font-weight: 600; color: var(--or-texte); }
 .d-carte--enfants { background: var(--fond-alt); }
+.d-carte--ouverte { display: block; color: var(--ivoire); background: var(--vert); box-shadow: none; text-decoration: none; transition: transform .35s var(--doux); }
+.d-carte--ouverte:hover { transform: translateY(-3px); }
+.d-carte--ouverte > svg { stroke: var(--or); }
+.d-carte--ouverte p { color: var(--brume); }
+.d-carte--ouverte small { display: inline-flex; align-items: center; gap: 8px; color: var(--or-clair); }
+.d-carte--ouverte small svg { width: 19px; height: 19px; margin: 0; stroke: currentColor; stroke-width: 2.2; }
 .d-retour { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; }
 .d-retour svg { width: 20px; fill: none; stroke: var(--or); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .d-hero--liste h1 { margin-top: 4px; font-size: clamp(2rem, 8vw, 3.2rem); }
