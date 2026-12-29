@@ -11,7 +11,6 @@ const REGLAGES = {
   instagram: "https://www.instagram.com/islamedia.fr/",
   youtube:   "",   // ex. : "https://www.youtube.com/@ton_compte"
   email:     "islamedia.fr@gmail.com",
-  editeur:   "Samet GUNDUZ",   // identité complète : mentions-legales.html et tr/yasal-bilgiler.html
   /* Ramadan : à remplir après l'annonce officielle (format année-mois-jour).
      Tant que c'est vide, le site calcule les dates (calendrier Umm al-Qura) et écrit « à confirmer ». */
   ramadan_debut: "",   // 1er jour du Ramadan, ex. : "2027-02-08"

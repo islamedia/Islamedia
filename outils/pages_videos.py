@@ -32,10 +32,11 @@ def texte_nu(t): return re.sub(r" \{\d\}", "", t)
 def resume(t, n=158):
     """La description pour Google : des phrases entières tant qu'elles tiennent."""
     out = ""
-    for p in re.split(r"(?<=[.?!]) ", texte_nu(t)):
+    t = texte_nu(t)
+    for p in re.split(r"(?<=[.?!]) (?=[A-ZÀÂÉÈÊÎÔ«])", t):
         if len(out) + len(p) + 1 > n: break
         out = (out + " " + p).strip()
-    return out or texte_nu(t)[:n - 1].rsplit(" ", 1)[0].rstrip(" ,:;") + "…"
+    return out if len(out) >= 85 and out.count("«") == out.count("»") else t[:n - 1].rsplit(" ", 1)[0].rstrip(" ,:;«") + "…"
 
 # ---- le squelette : en-tête, menu et pied repris de la page Découvrir
 D = (R / "decouvrir/index.html").read_text(encoding="utf-8")
@@ -61,7 +62,7 @@ def page(prof, titre, desc, url, image, ld, corps, classe):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(titre, False)} · Islamedia.fr</title>
+<title>{e(titre + (" · Islamedia.fr" if len(titre) < 49 else ""), False)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#17241E">
 <link rel="canonical" href="{S}/{url}">
@@ -143,7 +144,7 @@ def fiche(v):
         c = f'<span class="vd-s-n">{i}</span><span class="vd-s-t"><small>{ty}</small><b>{ref}</b><span>{no}</span></span>'; dehors = u and u.startswith("http")
         h += f'<li id="src-{i}">' + (f'<a href="{u}"{" target=%s_blank%s rel=%snoopener%s" % ((chr(34),) * 4) if dehors else ""}>{c}{EX if dehors else FL}</a>' if u else f"<div>{c}</div>") + "</li>"
     h += f'</ol></div></section>\n<section class="conteneur vd-suite"><h2>À voir ensuite</h2><div class="vd-rail vd-rail--trois">{"".join(carte(x, "../") for x in P["suite"])}</div></section></article>'
-    desc = resume(P["bref"]); img = f"images/videos/{slug}.jpg"; url = f"videos/{slug}/"
+    desc = resume(P["bref"] + " " + (P["points"][0][1] if "points" in P else "")); img = f"images/videos/{slug}.jpg"; url = f"videos/{slug}/"
     ld = [ariane(("Accueil", ""), ("Vidéos", "videos/"), (titre, url)), {"@context": "https://schema.org", "@type": "Article", "headline": google, "description": desc, "inLanguage": "fr", "datePublished": ligne, "image": f"{S}/{img}", "mainEntityOfPage": f"{S}/{url}", "articleSection": NOM[cat], "author": {"@type": "Organization", "name": "Islamedia.fr", "url": f"{S}/"}, "publisher": {"@type": "Organization", "name": "Islamedia.fr", "url": f"{S}/", "logo": {"@type": "ImageObject", "url": f"{S}/images/icone-192.png"}}, "citation": [texte_nu(f"{x[1]}") for x in P["sources"]]}]
     return page(2, google, desc, url, img, ld, h, "page-videos--fiche")
 

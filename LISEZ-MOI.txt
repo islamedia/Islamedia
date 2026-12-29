@@ -368,6 +368,11 @@ RÉFÉRENCEMENT (Google)
    ce fichier (et CONFIRME = True), puis relance-le ou demande à Claude.
    Pour ajouter une ville, ajoute son nom à la liste VILLES.
 
+ • Ton nom, ton adresse et ton téléphone ne sont que dans les mentions légales
+   (obligatoires). Ces deux pages portent « noindex » : Google ne doit pas
+   les afficher. Ne l'enlève pas, ne les ajoute pas au plan du site, et ne
+   les bloque pas dans robots.txt (Google ne verrait plus le « noindex »).
+
 VENTE DES LIVRETS PDF
 ---------------------
  • Le programme de vente (Stripe) et sa notice sont dans serveur-ventes/.
