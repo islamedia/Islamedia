@@ -336,6 +336,23 @@ laisser, ils ne gênent pas.
    Lien direct vers une question : …/decouvrir/questions/#q-jesus
  • « Bientôt » : Histoires des prophètes, Espace enfants.
 
+13. VIDÉOS (videos/)
+--------------------
+ • En ligne depuis le 30/12/2026 : islamedia.fr/videos, avec une page par
+   vidéo publiée sur les réseaux (sauf les quiz) : résumé, trois points,
+   verset ou hadith, sources et petite animation. En français seulement.
+ • Ces pages sont fabriquées par outils/pages_videos.py : ne les modifie
+   pas à la main, tes changements seraient effacés. Tout se change dans
+   outils/videos/ : liste.py (titres, dates, liens TikTok et Instagram),
+   textes.py (résumés et sources) et animations.py (dessins).
+   Puis : python3 outils/pages_videos.py --images   ou demande à Claude.
+ • Une nouvelle vidéo se place en haut de liste.py : elle devient la vidéo
+   mise en avant. Ne change jamais une adresse déjà en ligne.
+ • Les versets sont recopiés depuis les pages Coran du site. Ce qui est une
+   interprétation est toujours signalé (« Ce qui relève de la lecture »).
+ • Le menu vient de decouvrir/index.html : si le menu change là-bas,
+   relance le programme.
+
 RÉFÉRENCEMENT (Google)
 ----------------------
  • Titres, descriptions, fil d'Ariane (données structurées) et sitemap.xml

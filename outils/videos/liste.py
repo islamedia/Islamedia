@@ -1,0 +1,37 @@
+"""La liste des vidéos, de la plus récente à la plus ancienne.
+(clé, adresse, catégorie, titre, titre pour Google, date de la vidéo, durée en secondes, TikTok, Instagram ou None, mise en ligne de la page)
+Ne change jamais une adresse déjà en ligne : les liens partagés ne marcheraient plus."""
+J='2026-12-30'
+VIDEOS=[
+('mosquee','mosquee-du-prophete','histoire','Imagine cette mosquée sans les minarets','La mosquée du Prophète ﷺ, de 622 à aujourd’hui','2026-12-25',102,'7723291873963543847','DhYSj1KN0Xx',J),
+('noel','noel-et-jesus','comprendre','Pourquoi les musulmans ne fêtent pas Noël ?','Pourquoi les musulmans ne fêtent pas Noël ?','2026-12-23',92,'7722587998428073255','DhTaAqGNSY1',J),
+('influent','homme-le-plus-influent','histoire','L’homme le plus influent de tous les temps ?','Muhammad ﷺ, l’homme le plus influent de tous les temps ?','2026-12-19',157,'7721064098925907233','DhI1PDwt2ps',J),
+('chance','une-chance-sur-combien','signes','Respirer, voir, marcher : une chance sur combien ?','Respirer, voir, marcher : une chance sur combien ?','2026-12-18',99,'7720683807258479905','DhGLycptbhE',J),
+('porc','pourquoi-pas-de-porc','comprendre','Pourquoi les musulmans ne mangent pas de porc ?','Pourquoi les musulmans ne mangent pas de porc ?','2026-12-12',105,'7718484162700774689','Dg273oMNacj',J),
+('nombres','nombres-du-coran','coran','Les nombres du Coran','Les nombres du Coran : le mot « jour » 365 fois ?','2026-12-11',83,'7718122305242631457','Dg0ajbGoutx',J),
+('paradis','le-paradis','comprendre','Le paradis, c’est quoi ?','Le Paradis dans l’islam, c’est quoi ?','2026-12-09',144,'7717376388495330593','DgvPGvpt7n7',J),
+('mots','wallah-bismillah-starfoullah','comprendre','Ces mots que tu entends partout, ils veulent dire quoi ?','Wallah, bismillah, starfoullah : que veulent dire ces mots ?','2026-12-04',80,'7715535474965728551','Dgid5EaNZgw',J),
+('epreuves','les-epreuves','comprendre','Les épreuves de la vie','Les épreuves de la vie dans le Coran','2026-12-04',94,'7715489321532378407','DgiJfNLtQLg',J),
+('livres','torah-et-evangile','comprendre','Le musulman croit aussi en la Torah et l’Évangile','Le musulman croit aussi en la Torah et l’Évangile','2026-12-01',87,'7714402206702718247','Dgamj8lNbu8',J),
+('palindrome','palindrome-coran','coran','Un palindrome dans le Coran','Un palindrome dans le Coran : « kullun fî falak »','2026-11-27',84,'7712916925700902177','DgQTMY4Ny5q',J),
+('eau','les-deux-mers','signes','Connaissais-tu ce phénomène ?','Les deux mers dans le Coran : l’eau douce et l’eau salée','2026-11-27',89,'7712791148036754721','DgPa3awtm8K',J),
+('montagnes','les-montagnes','signes','Les montagnes dans le Coran','Les montagnes dans le Coran : des piquets ?','2026-11-22',101,'7710920060541406497','DgCabNktJWF',J),
+('rosette','pharaon-et-rosette','histoire','Avant la pierre de Rosette','Pharaon, les hiéroglyphes et le Coran','2026-11-20',84,'7710337710145146144','Df-ZwVDtYoc',J),
+('rum','victoire-des-romains','histoire','Le miracle « romain » dans le Coran','La victoire des Romains annoncée dans le Coran','2026-11-20',83,'7710185972784287009','Df9WIAZtJuv',J),
+('araignee','l-araignee','signes','L’araignée dans le Coran','L’araignée dans le Coran','2026-11-15',104,'7708350436998204705','Df0Dz_ltQUV',J),
+('expansion','expansion-de-l-islam','histoire','L’expansion de l’islam','L’expansion de l’islam, de 610 à aujourd’hui','2026-11-14',57,'7708057370672237856','DfulNeItken',J),
+('chameau','le-chameau','signes','Pourquoi le Coran nous demande de regarder le chameau ?','Pourquoi le Coran nous demande de regarder le chameau ?','2026-11-13',89,'7707729371011861793','DfsTQ66tU6T',J),
+('dernier','dernier-mot-du-coran','coran','Le dernier mot du Coran','Quel est le dernier mot du Coran ?','2026-11-13',109,'7707601926459821344','DfraDezt34i',J),
+('conserve','coran-conserve','coran','Comment le Coran est conservé ?','Comment le Coran a-t-il été conservé ?','2026-11-08',102,'7705765157401546017','DferH_wN1Ik',J),
+('empreintes','empreintes-digitales','signes','Les empreintes digitales mentionnées dans le Coran ?','Les empreintes digitales sont-elles dans le Coran ?','2026-11-06',86,'7705053727534763297','DfZuhKetPj_',J),
+('fil','sourate-al-fil','histoire','La sourate Al-Fîl : des oiseaux contre une armée d’éléphants','La sourate Al-Fîl et l’armée de l’éléphant','2026-11-03',93,'7703922618142969120','DfU_R0QoCq0',J),
+('course','course-aux-richesses','coran','La course sans fin','La course aux richesses : sourate At-Takâthur','2026-11-01',47,'7703105483057417505','DfMOf_QtzpQ',J),
+('coeur','ton-coeur','signes','Ton cœur battait avant ta naissance','Ton cœur battait avant ta naissance : la création dans le Coran','2026-10-30',93,'7702415387182304544','DfHbftut9l8',J),
+('fer','le-fer','signes','Le fer vient des étoiles… et le Coran en parle','Le fer vient des étoiles : que dit le Coran ?','2026-10-28',91,'7701795193023909153',None,J),
+('abeille','l-abeille','signes','L’abeille dans le Coran','L’abeille dans le Coran','2026-10-27',94,'7701348415715724577','DfABoscNher',J),
+('mecque','pourquoi-la-mecque','histoire','Pourquoi La Mecque ?','Pourquoi La Mecque est-elle si importante ?','2026-10-25',141,'7700569926876024096',None,J),
+('akbar','allahu-akbar','comprendre','Que veut dire Allahu Akbar ?','Que veut dire « Allahu akbar » ?','2026-10-25',67,'7700494863065763105',None,J),
+('bigbang','big-bang','signes','Le Big Bang dans le Coran ?','Le Big Bang est-il dans le Coran ?','2026-10-24',76,'7700123892693601569',None,J),
+('jesus','jesus-dans-l-islam','histoire','Jésus dans l’islam','Jésus dans l’islam','2026-10-23',105,'7699906955371990304','Df92cvXtmD7',J),
+('revelation','revelation-du-coran','coran','La révélation du Coran','La révélation du Coran, de la grotte de Hirâ au livre','2026-10-23',92,'7699892490656173344',None,J),
+]
